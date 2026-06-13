@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #eaf3ee;
+  background-image:
+    linear-gradient(180deg, #eaf3ee 0%, #dde9e8 60%, #d3e1e3 100%),
+    radial-gradient(ellipse at 20% 0%, rgba(180, 215, 200, 0.55), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(170, 200, 210, 0.45), transparent 65%);
+  background-blend-mode: normal, screen, screen;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #11201d;
+    background-image:
+      linear-gradient(180deg, #11201d 0%, #0f1c1f 60%, #0c1718 100%),
+      radial-gradient(ellipse at 20% 0%, rgba(60, 110, 95, 0.45), transparent 60%),
+      radial-gradient(ellipse at 100% 100%, rgba(50, 90, 110, 0.35), transparent 65%);
+    background-blend-mode: normal, screen, screen;
+  }
+}
