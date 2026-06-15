@@ -9,7 +9,7 @@ request.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token')
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`
+      config.headers.Authorization = token
     }
     return config
   },
@@ -17,7 +17,14 @@ request.interceptors.request.use(
 )
 
 request.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    const body = response.data
+    if (body && body.code !== undefined) {
+      if (body.code === '0') return body.data
+      return Promise.reject(body)
+    }
+    return body
+  },
   (error) => Promise.reject(error),
 )
 

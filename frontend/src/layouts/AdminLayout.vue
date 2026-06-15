@@ -1,0 +1,95 @@
+<template>
+  <n-layout has-sider class="min-h-screen">
+    <n-layout-sider
+      bordered
+      collapse-mode="width"
+      :collapsed-width="64"
+      :width="220"
+      :collapsed="collapsed"
+      show-trigger
+      @collapse="collapsed = true"
+      @expand="collapsed = false"
+    >
+      <div class="h-16 flex items-center justify-center text-base font-semibold border-b">
+        {{ collapsed ? 'B' : '博客后台' }}
+      </div>
+      <n-menu
+        v-model:value="activeKey"
+        :collapsed="collapsed"
+        :collapsed-width="64"
+        :collapsed-icon-size="20"
+        :options="menuOptions"
+        @update:value="handleSelect"
+      />
+    </n-layout-sider>
+
+    <n-layout>
+      <n-layout-header bordered class="h-16 px-6 flex items-center justify-between">
+        <div class="text-base font-medium">{{ pageTitle }}</div>
+        <n-dropdown :options="userMenuOptions" @select="handleUserMenu">
+          <div class="flex items-center gap-2 cursor-pointer">
+            <n-avatar round size="small" />
+            <span class="text-sm">{{ userStore.userInfo?.nickname || '管理员' }}</span>
+          </div>
+        </n-dropdown>
+      </n-layout-header>
+
+      <n-layout-content class="p-6">
+        <router-view />
+      </n-layout-content>
+    </n-layout>
+  </n-layout>
+</template>
+
+<script setup>
+import { computed, h, ref } from 'vue'
+import { NIcon, useMessage } from 'naive-ui'
+import { useRoute, useRouter } from 'vue-router'
+import {
+  HomeOutline,
+  DocumentTextOutline,
+  LogOutOutline,
+} from '@vicons/ionicons5'
+import { useUserStore } from '@/stores/user'
+import { logout as logoutApi } from '@/api/auth'
+
+const route = useRoute()
+const router = useRouter()
+const userStore = useUserStore()
+const message = useMessage()
+
+const collapsed = ref(false)
+
+const renderIcon = (icon) => () => h(NIcon, null, { default: () => h(icon) })
+
+const menuOptions = [
+  { label: '仪表盘', key: 'admin-dashboard', icon: renderIcon(HomeOutline) },
+  { label: '文章管理', key: 'admin-articles', icon: renderIcon(DocumentTextOutline) },
+]
+
+const userMenuOptions = [
+  { label: '退出登录', key: 'logout', icon: renderIcon(LogOutOutline) },
+]
+
+const activeKey = computed(() => route.name)
+
+const pageTitle = computed(() => {
+  const item = menuOptions.find((i) => i.key === route.name)
+  return item ? item.label : ''
+})
+
+function handleSelect(key) {
+  router.push({ name: key })
+}
+
+async function handleUserMenu(key) {
+  if (key === 'logout') {
+    try {
+      await logoutApi()
+    } catch (_) {}
+    userStore.logout()
+    message.success('已退出登录')
+    router.push({ name: 'login' })
+  }
+}
+</script>

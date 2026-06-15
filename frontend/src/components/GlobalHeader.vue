@@ -14,10 +14,19 @@
                 @update:value="handleSelect"
             />
 
-            <!-- 右 -->
-            <div class="w-80 flex items-center gap-3 mx-8">
-                <n-button text>登录</n-button>
-                <n-avatar round size="small" />
+            <!-- 右：控制台入口 -->
+            <div class="w-80 flex items-center justify-end gap-3 mx-8">
+                <n-button text :focusable="false" title="管理员登录" @click="goLogin">
+                    <template #icon>
+                        <n-icon size="22">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <g fill="none">
+                                    <path d="M5.646 9.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L7.293 11.5L5.646 9.854a.5.5 0 0 1 0-.708zM14 13H9.5a.5.5 0 0 0 0 1H14a.5.5 0 0 0 0-1zM3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 3 14.5v-9zM4.5 7v7.25c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V7h-11z" fill="currentColor"></path>
+                                </g>
+                            </svg>
+                        </n-icon>
+                    </template>
+                </n-button>
             </div>
         </div>
     </n-layout-header>
@@ -40,6 +49,10 @@ const activeKey = computed(() => route.name)
 
 function handleSelect(key) {
     router.push({ name: key })
+}
+
+function goLogin() {
+    router.push({ name: 'login' })
 }
 </script>
 

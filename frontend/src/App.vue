@@ -5,7 +5,6 @@ import {
   NDialogProvider,
   NNotificationProvider,
 } from 'naive-ui'
-import GlobalHeader from './components/GlobalHeader.vue'
 </script>
 
 <template>
@@ -17,7 +16,6 @@ import GlobalHeader from './components/GlobalHeader.vue'
       <n-dialog-provider>
         <!-- 提供 useNotification()，让任意子组件能弹出右上角通知卡片 -->
         <n-notification-provider>
-          <global-header />
           <router-view />
         </n-notification-provider>
       </n-dialog-provider>

@@ -1,23 +1,48 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import DefaultLayout from '../layouts/DefaultLayout.vue'
+import AdminLayout from '../layouts/AdminLayout.vue'
 import Home from '../views/Home.vue'
 import Article from '../views/Article.vue'
+import Login from '../views/Login.vue'
+import AdminDashboard from '../views/admin/Dashboard.vue'
+import AdminArticles from '../views/admin/Articles.vue'
 
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: Home,
+    component: DefaultLayout,
+    children: [
+      { path: '', name: 'home', component: Home },
+      { path: 'article', name: 'article', component: Article },
+    ],
   },
   {
-    path: '/article',
-    name: 'article',
-    component: Article,
+    path: '/admin/login',
+    name: 'login',
+    component: Login,
+  },
+  {
+    path: '/admin',
+    component: AdminLayout,
+    redirect: { name: 'admin-dashboard' },
+    children: [
+      { path: 'dashboard', name: 'admin-dashboard', component: AdminDashboard },
+      { path: 'articles', name: 'admin-articles', component: AdminArticles },
+    ],
   },
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
+})
+
+router.beforeEach((to) => {
+  if (to.path.startsWith('/admin') && to.name !== 'login') {
+    const token = localStorage.getItem('token')
+    if (!token) return { name: 'login' }
+  }
+  return true
 })
 
 export default router
