@@ -5,7 +5,7 @@ import cn.dev33.satoken.exception.NotRoleException;
 import cn.dev33.satoken.util.SaResult;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
-import com.vv.blog.exception.ServerException;
+import com.vv.blog.exception.ServiceException;
 import com.vv.blog.exception.BaseErrorCode;
 import com.vv.blog.result.Result;
 import com.vv.blog.result.Results;
@@ -66,8 +66,8 @@ public class GlobalExceptionHandler {
     /**
      * 拦截应用内抛出的异常
      */
-    @ExceptionHandler(value = {ServerException.class})
-    public Result<Void> abstractException(HttpServletRequest request, ServerException ex) {
+    @ExceptionHandler(value = {ServiceException.class})
+    public Result<Void> abstractException(HttpServletRequest request, ServiceException ex) {
         if (ex.getCause() != null) {
             log.error("[{}] {} [ex] {}", request.getMethod(), request.getRequestURL().toString(), ex, ex.getCause());
             return Results.failure(ex);

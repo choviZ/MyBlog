@@ -9,7 +9,14 @@ public enum BaseErrorCode implements IErrorCode {
     CLIENT_ERROR("A000001", "用户端错误"),
 
     // ========== 一级宏观错误码 服务端错误 ==========
-    SERVICE_ERROR("B000001", "系统执行出错");
+    SERVICE_ERROR("B000001", "系统执行出错"),
+
+    // ========== 文章模块 ==========
+    ARTICLE_NOT_FOUND("C000001", "文章不存在"),
+
+    // ========== 用户/鉴权模块 ==========
+    USER_LOGIN_FAILED("D000001", "用户名或密码错误"),
+    USER_NOT_LOGIN("D000002", "未登录");
 
     private final String code;
 

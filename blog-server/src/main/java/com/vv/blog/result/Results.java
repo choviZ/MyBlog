@@ -1,6 +1,6 @@
 package com.vv.blog.result;
 
-import com.vv.blog.exception.ServerException;
+import com.vv.blog.exception.ServiceException;
 import com.vv.blog.exception.BaseErrorCode;
 
 import java.util.Optional;
@@ -37,9 +37,9 @@ public final class Results {
     }
 
     /**
-     * 通过 {@link ServerException} 构建失败响应
+     * 通过 {@link ServiceException} 构建失败响应
      */
-    public static Result<Void> failure(ServerException abstractException) {
+    public static Result<Void> failure(ServiceException abstractException) {
         String errorCode = Optional.ofNullable(abstractException.getErrorCode())
                 .orElse(BaseErrorCode.SERVICE_ERROR.code());
         String errorMessage = Optional.ofNullable(abstractException.getErrorMessage())

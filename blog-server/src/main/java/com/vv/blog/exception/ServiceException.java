@@ -5,20 +5,28 @@ import lombok.Getter;
 import java.util.Optional;
 
 /**
- * 抽象异常基类
+ * 业务异常
  */
 @Getter
-public abstract class ServerException extends RuntimeException {
+public class ServiceException extends RuntimeException {
 
     public final String errorCode;
 
     public final String errorMessage;
 
-    public ServerException(String message, Throwable throwable, IErrorCode errorCode) {
+    public ServiceException(String message, Throwable throwable, IErrorCode errorCode) {
         super(message, throwable);
         this.errorCode = errorCode.code();
         this.errorMessage = Optional.ofNullable(message)
                 .filter(s -> !s.isEmpty())
                 .orElse(errorCode.message());
+    }
+
+    public ServiceException(IErrorCode errorCode) {
+        this(null, null, errorCode);
+    }
+
+    public ServiceException(String message, IErrorCode errorCode) {
+        this(message, null, errorCode);
     }
 }
