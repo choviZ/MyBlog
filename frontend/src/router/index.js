@@ -6,6 +6,7 @@ import Article from '../views/Article.vue'
 import Login from '../views/Login.vue'
 import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminArticles from '../views/admin/Articles.vue'
+import AdminArticleCreate from '../views/admin/ArticleCreate.vue'
 
 const routes = [
   {
@@ -28,6 +29,7 @@ const routes = [
     children: [
       { path: 'dashboard', name: 'admin-dashboard', component: AdminDashboard },
       { path: 'articles', name: 'admin-articles', component: AdminArticles },
+      { path: 'articles/create', name: 'admin-article-create', component: AdminArticleCreate },
     ],
   },
 ]

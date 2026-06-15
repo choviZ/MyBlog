@@ -1,0 +1,71 @@
+package com.vv.blog.article.service.impl;
+
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.vv.blog.article.dao.entity.ArticleDO;
+import com.vv.blog.article.dao.mapper.ArticleMapper;
+import com.vv.blog.article.dto.req.ArticlePageReqDTO;
+import com.vv.blog.article.dto.req.ArticlePublishReqDTO;
+import com.vv.blog.article.dto.resp.ArticleDetailRespDTO;
+import com.vv.blog.article.dto.resp.ArticleListItemRespDTO;
+import com.vv.blog.article.enums.ArticleStatusEnum;
+import com.vv.blog.article.service.ArticleService;
+import com.vv.blog.exception.BaseErrorCode;
+import com.vv.blog.exception.ServiceException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class ArticleServiceImpl implements ArticleService {
+
+    private static final long PAGE_SIZE_LIMIT = 50L;
+
+    private final ArticleMapper articleMapper;
+
+    @Override
+    public Long publish(ArticlePublishReqDTO req) {
+        ArticleDO article = new ArticleDO();
+        BeanUtil.copyProperties(req, article);
+        if (article.getStatus() == null) {
+            article.setStatus(ArticleStatusEnum.PUBLISHED);
+        }
+        article.setViewCount(0);
+        article.setCategoryId(0L);
+        articleMapper.insert(article);
+        return article.getId();
+    }
+
+    @Override
+    public ArticleDetailRespDTO detail(Long id) {
+        ArticleDO article = articleMapper.selectById(id);
+        if (article == null) {
+            throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+        }
+        articleMapper.update(null, new LambdaUpdateWrapper<ArticleDO>()
+                .setSql("view_count = view_count + 1")
+                .eq(ArticleDO::getId, id));
+        ArticleDetailRespDTO resp = BeanUtil.copyProperties(article, ArticleDetailRespDTO.class);
+        resp.setViewCount(resp.getViewCount() + 1);
+        return resp;
+    }
+
+    @Override
+    public IPage<ArticleListItemRespDTO> page(ArticlePageReqDTO req) {
+        long size = Math.min(req.getSize() == null ? 10L : req.getSize(), PAGE_SIZE_LIMIT);
+        long current = req.getCurrent() == null ? 1L : req.getCurrent();
+        Page<ArticleDO> page = new Page<>(current, size);
+
+        LambdaQueryWrapper<ArticleDO> qw = new LambdaQueryWrapper<ArticleDO>()
+                .eq(ArticleDO::getStatus, ArticleStatusEnum.PUBLISHED)
+                .like(StrUtil.isNotBlank(req.getKeyword()), ArticleDO::getTitle, req.getKeyword())
+                .orderByDesc(ArticleDO::getCreateTime);
+
+        IPage<ArticleDO> result = articleMapper.selectPage(page, qw);
+        return result.convert(article -> BeanUtil.copyProperties(article, ArticleListItemRespDTO.class));
+    }
+}

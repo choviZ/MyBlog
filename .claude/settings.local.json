@@ -11,7 +11,9 @@
       "Bash(./mvnw -q -DskipTests compile)",
       "Bash(mvn -q -DskipTests compile)",
       "Bash(mvn -DskipTests compile)",
-      "Bash(mvn -DskipTests clean compile)"
+      "Bash(mvn -DskipTests clean compile)",
+      "Bash(mvn -q -DskipTests clean compile)",
+      "WebSearch"
     ]
   }
 }

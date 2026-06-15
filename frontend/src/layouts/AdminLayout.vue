@@ -1,26 +1,12 @@
 <template>
   <n-layout has-sider class="min-h-screen">
-    <n-layout-sider
-      bordered
-      collapse-mode="width"
-      :collapsed-width="64"
-      :width="220"
-      :collapsed="collapsed"
-      show-trigger
-      @collapse="collapsed = true"
-      @expand="collapsed = false"
-    >
+    <n-layout-sider bordered collapse-mode="width" :collapsed-width="64" :width="220" :collapsed="collapsed"
+      show-trigger @collapse="collapsed = true" @expand="collapsed = false">
       <div class="h-16 flex items-center justify-center text-base font-semibold border-b">
         {{ collapsed ? 'B' : '博客后台' }}
       </div>
-      <n-menu
-        v-model:value="activeKey"
-        :collapsed="collapsed"
-        :collapsed-width="64"
-        :collapsed-icon-size="20"
-        :options="menuOptions"
-        @update:value="handleSelect"
-      />
+      <n-menu v-model:value="activeKey" :collapsed="collapsed" :collapsed-width="64" :collapsed-icon-size="20"
+        :options="menuOptions" @update:value="handleSelect"/>
     </n-layout-sider>
 
     <n-layout>
@@ -64,7 +50,17 @@ const renderIcon = (icon) => () => h(NIcon, null, { default: () => h(icon) })
 
 const menuOptions = [
   { label: '仪表盘', key: 'admin-dashboard', icon: renderIcon(HomeOutline) },
-  { label: '文章管理', key: 'admin-articles', icon: renderIcon(DocumentTextOutline) },
+  {
+    label: '文章管理',
+    key: 'admin-articles',
+    icon: renderIcon(DocumentTextOutline),
+    children: [
+      {
+        label: "发布文章",
+        key: "admin-article-create",
+      }
+    ]
+  },
 ]
 
 const userMenuOptions = [
@@ -74,8 +70,12 @@ const userMenuOptions = [
 const activeKey = computed(() => route.name)
 
 const pageTitle = computed(() => {
-  const item = menuOptions.find((i) => i.key === route.name)
-  return item ? item.label : ''
+  for (const item of menuOptions) {
+    if (item.key === route.name) return item.label
+    const child = item.children?.find((c) => c.key === route.name)
+    if (child) return child.label
+  }
+  return ''
 })
 
 function handleSelect(key) {
@@ -86,7 +86,7 @@ async function handleUserMenu(key) {
   if (key === 'logout') {
     try {
       await logoutApi()
-    } catch (_) {}
+    } catch (_) { }
     userStore.logout()
     message.success('已退出登录')
     router.push({ name: 'login' })
