@@ -11,6 +11,8 @@ public class ArticleListItemRespDTO {
     private String title;
     private String summary;
     private String coverUrl;
+    private Integer status;
     private Integer viewCount;
+    private Long categoryId;
     private Date createTime;
 }

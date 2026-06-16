@@ -10,4 +10,6 @@ public class ArticlePageReqDTO {
     private Long size = 10L;
 
     private String keyword;
+
+    private Integer status;
 }

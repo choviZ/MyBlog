@@ -61,11 +61,31 @@ public class ArticleServiceImpl implements ArticleService {
         Page<ArticleDO> page = new Page<>(current, size);
 
         LambdaQueryWrapper<ArticleDO> qw = new LambdaQueryWrapper<ArticleDO>()
-                .eq(ArticleDO::getStatus, ArticleStatusEnum.PUBLISHED)
+                .eq(req.getStatus() != null, ArticleDO::getStatus, req.getStatus())
                 .like(StrUtil.isNotBlank(req.getKeyword()), ArticleDO::getTitle, req.getKeyword())
                 .orderByDesc(ArticleDO::getCreateTime);
 
         IPage<ArticleDO> result = articleMapper.selectPage(page, qw);
         return result.convert(article -> BeanUtil.copyProperties(article, ArticleListItemRespDTO.class));
+    }
+
+    @Override
+    public void delete(Long id) {
+        ArticleDO article = articleMapper.selectById(id);
+        if (article == null) {
+            throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+        }
+        articleMapper.deleteById(id);
+    }
+
+    @Override
+    public void updateStatus(Long id, Integer status) {
+        ArticleDO article = articleMapper.selectById(id);
+        if (article == null) {
+            throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+        }
+        articleMapper.update(null, new LambdaUpdateWrapper<ArticleDO>()
+                .eq(ArticleDO::getId, id)
+                .set(ArticleDO::getStatus, status));
     }
 }

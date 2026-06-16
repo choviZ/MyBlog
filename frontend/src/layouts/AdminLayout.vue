@@ -58,6 +58,10 @@ const menuOptions = [
       {
         label: "发布文章",
         key: "admin-article-create",
+      },
+      {
+        label: "文章列表",
+        key: "admin-article-list"
       }
     ]
   },

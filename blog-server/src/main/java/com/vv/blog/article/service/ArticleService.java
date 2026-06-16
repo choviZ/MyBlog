@@ -13,4 +13,8 @@ public interface ArticleService {
     ArticleDetailRespDTO detail(Long id);
 
     IPage<ArticleListItemRespDTO> page(ArticlePageReqDTO req);
+
+    void delete(Long id);
+
+    void updateStatus(Long id, Integer status);
 }
