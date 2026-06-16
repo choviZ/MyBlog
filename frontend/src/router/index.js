@@ -3,6 +3,7 @@ import DefaultLayout from '../layouts/DefaultLayout.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import Home from '../views/Home.vue'
 import Article from '../views/Article.vue'
+import ArticleDetail from '../views/ArticleDetail.vue'
 import Login from '../views/Login.vue'
 import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminArticles from '../views/admin/Articles.vue'
@@ -16,6 +17,7 @@ const routes = [
     children: [
       { path: '', name: 'home', component: Home },
       { path: 'article', name: 'article', component: Article },
+      { path: 'article/:id', name: 'article-detail', component: ArticleDetail },
     ],
   },
   {

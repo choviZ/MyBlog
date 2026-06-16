@@ -1,5 +1,6 @@
 package com.vv.blog.article.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -45,6 +46,12 @@ public class ArticleServiceImpl implements ArticleService {
         ArticleDO article = articleMapper.selectById(id);
         if (article == null) {
             throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+        }
+        Integer status = article.getStatus();
+        if (status == null || status != ArticleStatusEnum.PUBLISHED) {
+            if (!StpUtil.isLogin()) {
+                throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+            }
         }
         articleMapper.update(null, new LambdaUpdateWrapper<ArticleDO>()
                 .setSql("view_count = view_count + 1")

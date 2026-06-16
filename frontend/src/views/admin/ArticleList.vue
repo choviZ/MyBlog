@@ -15,14 +15,26 @@
 
 <script setup>
 import { ref, onMounted, h } from 'vue'
+import { useRouter } from 'vue-router'
 import { NImage, NTag, NButton, NSpace, useMessage, useDialog } from 'naive-ui'
 import { pageArticles, deleteArticle, updateArticleStatus } from '@/api/article'
 
 const message = useMessage()
 const dialog = useDialog()
+const router = useRouter()
 
 const columns = [
-  { title: '标题', key: 'title' },
+  {
+    title: '标题',
+    key: 'title',
+    render(row) {
+      return h(
+        NButton,
+        { text: true, type: 'primary', onClick: () => goDetail(row) },
+        { default: () => row.title },
+      )
+    },
+  },
   {
     title: '封面',
     key: 'coverUrl',
@@ -134,6 +146,11 @@ function handleDelete(row) {
       fetchData()
     },
   })
+}
+
+function goDetail(row) {
+  const url = router.resolve({ name: 'article-detail', params: { id: row.id } }).href
+  window.open(url, '_blank')
 }
 
 onMounted(() => fetchData())
