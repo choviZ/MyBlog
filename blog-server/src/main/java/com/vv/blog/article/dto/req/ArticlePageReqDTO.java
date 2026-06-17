@@ -12,4 +12,6 @@ public class ArticlePageReqDTO {
     private String keyword;
 
     private Integer status;
+
+    private Long categoryId;
 }
