@@ -12,12 +12,20 @@
     <n-layout>
       <n-layout-header bordered class="h-16 px-6 flex items-center justify-between">
         <div class="text-base font-medium">{{ pageTitle }}</div>
-        <n-dropdown :options="userMenuOptions" @select="handleUserMenu">
-          <div class="flex items-center gap-2 cursor-pointer">
-            <n-avatar round size="small" />
-            <span class="text-sm">{{ userStore.userInfo?.nickname || '管理员' }}</span>
-          </div>
-        </n-dropdown>
+        <div class="flex items-center gap-4">
+          <n-button text @click="goFront" class="flex items-center gap-1">
+            <template #icon>
+              <n-icon><GlobeOutline /></n-icon>
+            </template>
+            返回前台
+          </n-button>
+          <n-dropdown :options="userMenuOptions" @select="handleUserMenu">
+            <div class="flex items-center gap-2 cursor-pointer">
+              <n-avatar round size="small" />
+              <span class="text-sm">{{ userStore.userInfo?.nickname || '管理员' }}</span>
+            </div>
+          </n-dropdown>
+        </div>
       </n-layout-header>
 
       <n-layout-content class="p-6">
@@ -35,6 +43,7 @@ import {
   HomeOutline,
   DocumentTextOutline,
   FolderOutline,
+  GlobeOutline,
   LogOutOutline,
 } from '@vicons/ionicons5'
 import { useUserStore } from '@/stores/user'
@@ -86,6 +95,11 @@ const pageTitle = computed(() => {
 
 function handleSelect(key) {
   router.push({ name: key })
+}
+
+function goFront() {
+  const url = router.resolve({ name: 'home' }).href
+  window.open(url, '_blank')
 }
 
 async function handleUserMenu(key) {
