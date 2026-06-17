@@ -34,6 +34,7 @@ import { useRoute, useRouter } from 'vue-router'
 import {
   HomeOutline,
   DocumentTextOutline,
+  FolderOutline,
   LogOutOutline,
 } from '@vicons/ionicons5'
 import { useUserStore } from '@/stores/user'
@@ -65,6 +66,7 @@ const menuOptions = [
       }
     ]
   },
+  { label: '分类管理', key: 'admin-categories', icon: renderIcon(FolderOutline) },
 ]
 
 const userMenuOptions = [

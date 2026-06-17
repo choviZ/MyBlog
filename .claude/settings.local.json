@@ -13,7 +13,9 @@
       "Bash(mvn -DskipTests compile)",
       "Bash(mvn -DskipTests clean compile)",
       "Bash(mvn -q -DskipTests clean compile)",
-      "WebSearch"
+      "WebSearch",
+      "WebFetch(domain:www.aliyun.com)",
+      "WebFetch(domain:cloud.tencent.com)"
     ]
   }
 }

@@ -16,7 +16,12 @@ public enum BaseErrorCode implements IErrorCode {
 
     // ========== 用户/鉴权模块 ==========
     USER_LOGIN_FAILED("D000001", "用户名或密码错误"),
-    USER_NOT_LOGIN("D000002", "未登录");
+    USER_NOT_LOGIN("D000002", "未登录"),
+
+    // ========== 分类模块 ==========
+    CATEGORY_NOT_FOUND("E000001", "分类不存在"),
+    CATEGORY_HAS_CHILDREN("E000002", "该分类下存在子分类，无法删除"),
+    CATEGORY_NAME_DUPLICATE("E000003", "同级下已存在同名分类");
 
     private final String code;
 

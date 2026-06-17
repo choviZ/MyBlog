@@ -9,6 +9,7 @@ import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminArticles from '../views/admin/Articles.vue'
 import AdminArticleCreate from '../views/admin/ArticleCreate.vue'
 import ArticleList from '../views/admin/ArticleList.vue'
+import CategoryList from '../views/admin/CategoryList.vue'
 
 const routes = [
   {
@@ -34,6 +35,7 @@ const routes = [
       { path: 'articles', name: 'admin-articles', component: AdminArticles },
       { path: 'articles/create', name: 'admin-article-create', component: AdminArticleCreate },
       { path: 'articles/list', name: 'admin-article-list', component: ArticleList },
+      { path: 'categories', name: 'admin-categories', component: CategoryList },
     ],
   },
 ]
