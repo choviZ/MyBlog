@@ -36,7 +36,6 @@ public class ArticleServiceImpl implements ArticleService {
             article.setStatus(ArticleStatusEnum.PUBLISHED);
         }
         article.setViewCount(0);
-        article.setCategoryId(0L);
         articleMapper.insert(article);
         return article.getId();
     }

@@ -1,6 +1,7 @@
 package com.vv.blog.article.dto.req;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -19,6 +20,9 @@ public class ArticlePublishReqDTO {
 
     @Size(max = 500, message = "封面 URL 不能超过 500 字")
     private String coverUrl;
+
+    @NotNull(message = "请选择分类")
+    private Long categoryId;
 
     /**
      * 0 草稿，1 已发布；不传默认按已发布

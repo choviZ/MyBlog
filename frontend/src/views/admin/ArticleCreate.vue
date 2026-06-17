@@ -2,11 +2,21 @@
   <div>
     <n-card>
       <h2 class="text-xl font-semibold mb-4">发布文章</h2>
-      <n-form ref="formRef" :model="articleContent" label-placement="left">
-        <n-form-item label="标题">
+      <n-form ref="formRef" :model="articleContent" :rules="rules" label-placement="left">
+        <n-form-item label="标题" path="title">
           <n-input type="text" v-model:value="articleContent.title"></n-input>
         </n-form-item>
-        <n-form-item label="正文">
+        <n-form-item label="分类" path="categoryId">
+          <n-tree-select
+            v-model:value="articleContent.categoryId"
+            :options="categoryOptions"
+            placeholder="请选择分类"
+            key-field="id"
+            label-field="name"
+            children-field="children"
+          />
+        </n-form-item>
+        <n-form-item label="正文" path="content">
           <MdEditor v-model="articleContent.content" style="height: 500px" />
         </n-form-item>
         <n-form-item label="保存为草稿">
@@ -21,27 +31,41 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import { useMessage } from "naive-ui";
 import { publishArticle } from '@/api/article'
+import { getCategoryTree } from '@/api/category'
 
 const message = useMessage()
 const formRef = ref(null);
+const categoryOptions = ref([])
 // 文章内容
 const articleContent = ref({
   title: '',
   summary: '',
   content: '',
   coverUrl: '',
+  categoryId: null,
   status: 0
 })
 
-/* 
+const rules = {
+  title: { required: true, message: '请输入标题', trigger: 'blur' },
+  categoryId: { required: true, type: 'number', message: '请选择分类', trigger: 'change' },
+  content: { required: true, message: '请输入正文', trigger: 'blur' },
+}
+
+onMounted(async () => {
+  categoryOptions.value = await getCategoryTree()
+})
+
+/*
 * 发布文章请求
 */
 const handlerPublishArticle = async () => {
+  await formRef.value?.validate()
   const res = await publishArticle(articleContent.value)
   if (res) {
     message.success('发布成功！')
