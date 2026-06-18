@@ -16,8 +16,26 @@
             children-field="children"
           />
         </n-form-item>
+        <n-form-item label="封面" path="coverUrl">
+          <n-upload
+            :show-file-list="false"
+            :custom-request="handleCoverUpload"
+            accept="image/*"
+          >
+            <div v-if="articleContent.coverUrl" class="relative">
+              <img :src="articleContent.coverUrl" class="w-48 h-32 object-cover rounded border" />
+            </div>
+            <n-button v-else :loading="coverUploading">上传封面</n-button>
+          </n-upload>
+          <n-button v-if="articleContent.coverUrl" text type="error" class="ml-3" @click="articleContent.coverUrl = ''">移除</n-button>
+        </n-form-item>
         <n-form-item label="正文" path="content">
-          <MdEditor v-model="articleContent.content" style="height: 500px" />
+          <MdEditor
+            v-model="articleContent.content"
+            style="height: 500px"
+            class="editor-md"
+            @on-upload-img="handleContentImageUpload"
+          />
         </n-form-item>
         <n-form-item label="保存为草稿">
           <n-switch v-model:value="articleContent.status" :checked-value="0" :unchecked-value="1" />
@@ -37,10 +55,12 @@ import 'md-editor-v3/lib/style.css'
 import { useMessage } from "naive-ui";
 import { publishArticle } from '@/api/article'
 import { getCategoryTree } from '@/api/category'
+import { uploadFile } from '@/api/file'
 
 const message = useMessage()
 const formRef = ref(null);
 const categoryOptions = ref([])
+const coverUploading = ref(false)
 // 文章内容
 const articleContent = ref({
   title: '',
@@ -62,6 +82,41 @@ onMounted(async () => {
 })
 
 /*
+* 封面上传
+*/
+async function handleCoverUpload({ file, onFinish, onError }) {
+  coverUploading.value = true
+  try {
+    const res = await uploadFile(file.file)
+    articleContent.value.coverUrl = res.url
+    message.success('封面上传成功')
+    onFinish()
+  } catch (e) {
+    message.error('封面上传失败')
+    onError()
+  } finally {
+    coverUploading.value = false
+  }
+}
+
+/*
+* 正文图片上传（md-editor-v3 的 on-upload-img 钩子）
+*/
+async function handleContentImageUpload(files, callback) {
+  const urls = []
+  for (const f of files) {
+    try {
+      const res = await uploadFile(f)
+      urls.push(res.url)
+    } catch (e) {
+      message.error(`图片「${f.name}」上传失败`)
+      return
+    }
+  }
+  callback(urls)
+}
+
+/*
 * 发布文章请求
 */
 const handlerPublishArticle = async () => {
@@ -72,3 +127,11 @@ const handlerPublishArticle = async () => {
   }
 }
 </script>
+
+<style>
+.md-editor-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+</style>

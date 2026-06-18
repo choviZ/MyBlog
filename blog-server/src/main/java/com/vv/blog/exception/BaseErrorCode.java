@@ -21,7 +21,11 @@ public enum BaseErrorCode implements IErrorCode {
     // ========== 分类模块 ==========
     CATEGORY_NOT_FOUND("E000001", "分类不存在"),
     CATEGORY_HAS_CHILDREN("E000002", "该分类下存在子分类，无法删除"),
-    CATEGORY_NAME_DUPLICATE("E000003", "同级下已存在同名分类");
+    CATEGORY_NAME_DUPLICATE("E000003", "同级下已存在同名分类"),
+
+    // ========== 文件模块 ==========
+    FILE_EMPTY("F000001", "文件不能为空"),
+    FILE_UPLOAD_FAILED("F000002", "文件上传失败");
 
     private final String code;
 
