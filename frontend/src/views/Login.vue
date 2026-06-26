@@ -1,5 +1,14 @@
 <template>
   <div class="login min-h-screen flex justify-center items-center">
+    <button
+      class="absolute top-6 left-6 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm text-slate-600 bg-white/70 backdrop-blur-md border border-white/80 shadow-sm hover:bg-white hover:text-slate-900 hover:shadow-md transition-all"
+      @click="goHome"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      返回前台
+    </button>
     <n-card class="h-[420px] w-[680px] flex justify-center items-center">
       <h2 class="text-center mb-8">登录管理后台</h2>
       <n-form ref="formRef" :model="loginInfo" size="large" label-placement="left" label-width="auto" class="w-[480px]">
@@ -31,6 +40,10 @@ const formRef = ref(null);
 const message = useMessage()
 const router = useRouter()
 const userStore = useUserStore()
+
+function goHome() {
+  router.push({ name: 'home' })
+}
 
 const loginInfo = ref({
   username: '',
