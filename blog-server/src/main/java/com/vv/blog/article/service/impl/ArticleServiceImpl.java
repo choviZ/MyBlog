@@ -15,6 +15,7 @@ import com.vv.blog.article.dto.resp.ArticleDetailRespDTO;
 import com.vv.blog.article.dto.resp.ArticleListItemRespDTO;
 import com.vv.blog.article.enums.ArticleStatusEnum;
 import com.vv.blog.article.service.ArticleService;
+import com.vv.blog.article.util.SummaryExtractor;
 import com.vv.blog.exception.BaseErrorCode;
 import com.vv.blog.exception.ServiceException;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,9 @@ public class ArticleServiceImpl implements ArticleService {
     public Long publish(ArticlePublishReqDTO req) {
         ArticleDO article = new ArticleDO();
         BeanUtil.copyProperties(req, article);
+        if (StrUtil.isBlank(article.getSummary())) {
+            article.setSummary(SummaryExtractor.extract(article.getContent()));
+        }
         if (article.getStatus() == null) {
             article.setStatus(ArticleStatusEnum.PUBLISHED);
         }

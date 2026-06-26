@@ -29,6 +29,16 @@
           </n-upload>
           <n-button v-if="articleContent.coverUrl" text type="error" class="ml-3" @click="articleContent.coverUrl = ''">移除</n-button>
         </n-form-item>
+        <n-form-item label="摘要（选填）" path="summary">
+          <n-input
+            v-model:value="articleContent.summary"
+            type="textarea"
+            :autosize="{ minRows: 2, maxRows: 4 }"
+            placeholder="选填，不填将自动从正文提取前 200 字作为摘要"
+            maxlength="500"
+            show-count
+          />
+        </n-form-item>
         <n-form-item label="正文" path="content">
           <MdEditor
             v-model="articleContent.content"
@@ -68,7 +78,7 @@ const articleContent = ref({
   content: '',
   coverUrl: '',
   categoryId: null,
-  status: 0
+  status: 1
 })
 
 const rules = {
