@@ -2,7 +2,7 @@
     <n-layout-header bordered class="h-20 px-6">
         <div class="max-w-screen mx-auto h-full flex items-center justify-between">
             <!-- 左：Logo -->
-            <div class="w-80 text-lg font-semibold mx-8">我的博客</div>
+            <div class="w-80 text-lg font-semibold mx-8">vv9的博客</div>
 
             <!-- 中：主菜单 -->
             <n-menu
