@@ -4,12 +4,14 @@ import AdminLayout from '../layouts/AdminLayout.vue'
 import Home from '../views/Home.vue'
 import Article from '../views/Article.vue'
 import ArticleDetail from '../views/ArticleDetail.vue'
+import Notes from '../views/Notes.vue'
 import Login from '../views/Login.vue'
 import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminArticles from '../views/admin/Articles.vue'
 import AdminArticleCreate from '../views/admin/ArticleCreate.vue'
 import ArticleList from '../views/admin/ArticleList.vue'
 import CategoryList from '../views/admin/CategoryList.vue'
+import NoteList from '../views/admin/NoteList.vue'
 
 const routes = [
   {
@@ -19,6 +21,7 @@ const routes = [
       { path: '', name: 'home', component: Home },
       { path: 'article', name: 'article', component: Article },
       { path: 'article/:id', name: 'article-detail', component: ArticleDetail },
+      { path: 'notes', name: 'notes', component: Notes },
     ],
   },
   {
@@ -36,6 +39,7 @@ const routes = [
       { path: 'articles/create', name: 'admin-article-create', component: AdminArticleCreate },
       { path: 'articles/list', name: 'admin-article-list', component: ArticleList },
       { path: 'categories', name: 'admin-categories', component: CategoryList },
+      { path: 'notes', name: 'admin-notes', component: NoteList },
     ],
   },
 ]

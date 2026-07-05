@@ -25,7 +25,11 @@ public enum BaseErrorCode implements IErrorCode {
 
     // ========== 文件模块 ==========
     FILE_EMPTY("F000001", "文件不能为空"),
-    FILE_UPLOAD_FAILED("F000002", "文件上传失败");
+    FILE_UPLOAD_FAILED("F000002", "文件上传失败"),
+
+    // ========== 小计模块 ==========
+    NOTE_NOT_FOUND("G000001", "小计不存在"),
+    NOTE_TOO_MANY_IMAGES("G000002", "小计图片数量不能超过 9 张");
 
     private final String code;
 

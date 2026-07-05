@@ -43,6 +43,7 @@ const route = useRoute()
 const menuOptions = [
     { label: '首页', key: 'home' },
     { label: '文章', key: 'article' },
+    { label: '小计', key: 'notes' },
 ]
 
 const activeKey = computed(() => route.name)

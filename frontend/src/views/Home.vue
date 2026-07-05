@@ -80,6 +80,43 @@
         </div>
       </n-spin>
     </section>
+    <!-- 最近小计 -->
+    <section class="max-w-4xl mx-auto px-6 py-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-semibold text-slate-900">最近小计</h2>
+        <button
+          class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
+          @click="goNotes"
+        >
+          查看全部
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <n-spin :show="noteLoading">
+        <div
+          v-if="notes.length === 0 && !noteLoading"
+          class="text-center text-slate-400 py-16"
+        >
+          暂无小计
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden note-list">
+          <div
+            v-for="note in notes"
+            :key="note.id"
+            class="note-item px-6 py-4"
+          >
+            <MdPreview :model-value="note.content || ''" class="note-md" />
+            <div class="mt-2 text-xs text-slate-400">
+              {{ formatDate(note.createTime) }}
+            </div>
+          </div>
+        </div>
+      </n-spin>
+    </section>
   </div>
 </template>
 
@@ -87,11 +124,16 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { NSpin } from 'naive-ui'
+import { MdPreview } from 'md-editor-v3'
+import 'md-editor-v3/lib/preview.css'
 import { pageArticles } from '@/api/article'
+import { pageNotes } from '@/api/note'
 
 const router = useRouter()
 const articles = ref([])
 const loading = ref(false)
+const notes = ref([])
+const noteLoading = ref(false)
 
 function formatDate(d) {
   if (!d) return '-'
@@ -104,6 +146,10 @@ function goArticles() {
 
 function goDetail(id) {
   router.push({ name: 'article-detail', params: { id } })
+}
+
+function goNotes() {
+  router.push({ name: 'notes' })
 }
 
 async function fetchLatest() {
@@ -120,7 +166,20 @@ async function fetchLatest() {
   }
 }
 
-onMounted(fetchLatest)
+async function fetchLatestNotes() {
+  noteLoading.value = true
+  try {
+    const res = await pageNotes({ current: 1, size: 5 })
+    notes.value = res.records
+  } finally {
+    noteLoading.value = false
+  }
+}
+
+onMounted(() => {
+  fetchLatest()
+  fetchLatestNotes()
+})
 </script>
 
 <style scoped>
@@ -138,5 +197,16 @@ onMounted(fetchLatest)
 }
 .article-list .article-item + .article-item {
   border-top: 1px solid #e5e7eb;
+}
+.note-list .note-item + .note-item {
+  border-top: 1px solid #e5e7eb;
+}
+.note-md :deep(.md-editor-preview) {
+  font-size: 0.875rem;
+  padding: 0;
+}
+.note-md :deep(.md-editor-preview img) {
+  max-width: 100%;
+  border-radius: 6px;
 }
 </style>
