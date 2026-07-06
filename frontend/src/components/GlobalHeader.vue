@@ -1,8 +1,8 @@
 <template>
-    <n-layout-header bordered class="h-20 px-6">
-        <div class="max-w-screen mx-auto h-full flex items-center justify-between">
+    <n-layout-header bordered class="h-20 px-3 md:px-6">
+        <div class="max-w-screen mx-auto h-full flex items-center justify-between gap-2 md:gap-6">
             <!-- 左：Logo -->
-            <div class="w-80 text-lg font-semibold mx-8">vv9的博客</div>
+            <div class="shrink-0 text-base md:text-lg font-semibold md:mx-2">vv9的博客</div>
 
             <!-- 中：主菜单 -->
             <n-menu
@@ -10,12 +10,12 @@
                 mode="horizontal"
                 :options="menuOptions"
                 responsive
-                class="mx-8 justify-between m-w-96"
+                class="md:mx-2"
                 @update:value="handleSelect"
             />
 
             <!-- 右：控制台入口 -->
-            <div class="w-80 flex items-center justify-end gap-3 mx-8">
+            <div class="shrink-0 flex items-center justify-end gap-3 md:mx-2">
                 <n-button text :focusable="false" title="管理员登录" @click="goLogin">
                     <template #icon>
                         <n-icon size="22">
