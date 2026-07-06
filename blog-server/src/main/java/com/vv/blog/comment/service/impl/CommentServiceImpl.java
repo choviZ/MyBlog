@@ -81,14 +81,13 @@ public class CommentServiceImpl implements CommentService {
         comment.setParentId(parentId);
         comment.setReplyToId(replyToId);
         comment.setContent(req.getContent());
-        comment.setAuthorEmail(req.getAuthorEmail());
         comment.setAuthorIp(ip);
 
         if (StpUtil.isLogin()) {
             comment.setUserId(StpUtil.getLoginIdAsLong());
             comment.setAuthorName("博主");
         } else {
-            comment.setAuthorName(req.getAuthorName());
+            comment.setAuthorName(generateGuestName(ip));
         }
 
         commentMapper.insert(comment);
@@ -197,5 +196,13 @@ public class CommentServiceImpl implements CommentService {
         }
         List<CommentDO> targets = commentMapper.selectBatchIds(ids);
         return targets.stream().collect(Collectors.toMap(CommentDO::getId, CommentDO::getAuthorName));
+    }
+
+    private String generateGuestName(String ip) {
+        if (StrUtil.isBlank(ip)) {
+            return "访客";
+        }
+        int hash = ip.hashCode() & 0xFFFF;
+        return "访客_" + String.format("%04x", hash);
     }
 }

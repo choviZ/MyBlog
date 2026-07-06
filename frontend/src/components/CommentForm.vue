@@ -5,21 +5,6 @@
       <n-button text size="tiny" @click="$emit('cancel')">取消</n-button>
     </div>
 
-    <div v-if="!isLoggedIn" class="flex gap-2 mb-2">
-      <n-input
-        v-model:value="form.authorName"
-        placeholder="昵称 *"
-        size="small"
-        class="flex-1"
-      />
-      <n-input
-        v-model:value="form.authorEmail"
-        placeholder="邮箱（选填）"
-        size="small"
-        class="flex-1"
-      />
-    </div>
-
     <n-input
       v-model:value="form.content"
       type="textarea"
@@ -28,7 +13,9 @@
       ref="contentInput"
     />
 
-    <div class="flex justify-end mt-2">
+    <div class="flex items-center justify-between mt-2">
+      <span v-if="!isLoggedIn" class="text-xs text-slate-400">访客模式，昵称将自动生成</span>
+      <span v-else class="text-xs text-slate-400">博主身份</span>
       <n-button
         type="primary"
         size="small"
@@ -66,8 +53,6 @@ const isLoggedIn = computed(() => !!userStore.token)
 
 const form = ref({
   content: '',
-  authorName: '',
-  authorEmail: '',
 })
 
 onMounted(async () => {
@@ -77,11 +62,7 @@ onMounted(async () => {
   }
 })
 
-const canSubmit = computed(() => {
-  const contentOk = form.value.content.trim().length > 0
-  const nameOk = isLoggedIn.value || form.value.authorName.trim().length > 0
-  return contentOk && nameOk
-})
+const canSubmit = computed(() => form.value.content.trim().length > 0)
 
 async function submit() {
   if (!canSubmit.value) return
@@ -89,13 +70,11 @@ async function submit() {
   try {
     const payload = {
       content: form.value.content.trim(),
-      authorName: isLoggedIn.value ? '博主' : form.value.authorName.trim(),
-      authorEmail: form.value.authorEmail?.trim() || null,
       parentId: props.parentId || 0,
       replyToId: props.replyToId,
     }
     await createComment(props.articleId, payload)
-    message.success(isLoggedIn.value ? '已发布' : '评论已发布')
+    message.success('评论已发布')
     form.value.content = ''
     emit('success')
   } finally {
