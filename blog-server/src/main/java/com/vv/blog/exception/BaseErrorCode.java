@@ -26,6 +26,11 @@ public enum BaseErrorCode implements IErrorCode {
     // ========== 文件模块 ==========
     FILE_EMPTY("F000001", "文件不能为空"),
     FILE_UPLOAD_FAILED("F000002", "文件上传失败"),
+    FILE_NOT_FOUND("F000003", "文件不存在"),
+    FILE_LIST_FAILED("F000004", "文件列表查询失败"),
+    FILE_DELETE_FAILED("F000005", "文件删除失败"),
+    FILE_REFERENCED("F000006", "文件被引用，无法删除"),
+    FILE_DOWNLOAD_FAILED("F000007", "文件下载失败"),
 
     // ========== 小计模块 ==========
     NOTE_NOT_FOUND("G000001", "小计不存在"),
