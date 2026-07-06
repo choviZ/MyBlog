@@ -12,6 +12,7 @@ import AdminArticleCreate from '../views/admin/ArticleCreate.vue'
 import ArticleList from '../views/admin/ArticleList.vue'
 import CategoryList from '../views/admin/CategoryList.vue'
 import NoteList from '../views/admin/NoteList.vue'
+import CommentList from '../views/admin/CommentList.vue'
 
 const routes = [
   {
@@ -40,6 +41,7 @@ const routes = [
       { path: 'articles/list', name: 'admin-article-list', component: ArticleList },
       { path: 'categories', name: 'admin-categories', component: CategoryList },
       { path: 'notes', name: 'admin-notes', component: NoteList },
+      { path: 'comments', name: 'admin-comments', component: CommentList },
     ],
   },
 ]

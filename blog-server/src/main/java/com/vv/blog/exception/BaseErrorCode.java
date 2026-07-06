@@ -29,7 +29,12 @@ public enum BaseErrorCode implements IErrorCode {
 
     // ========== 小计模块 ==========
     NOTE_NOT_FOUND("G000001", "小计不存在"),
-    NOTE_TOO_MANY_IMAGES("G000002", "小计图片数量不能超过 9 张");
+    NOTE_TOO_MANY_IMAGES("G000002", "小计图片数量不能超过 9 张"),
+
+    // ========== 评论模块 ==========
+    COMMENT_NOT_FOUND("H000001", "评论不存在"),
+    RATE_LIMIT_EXCEEDED("H000002", "操作过于频繁，请稍后再试"),
+    COMMENT_ARTICLE_MISMATCH("H000003", "评论与文章不匹配");
 
     private final String code;
 
