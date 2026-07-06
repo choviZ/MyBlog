@@ -14,4 +14,4 @@ CREATE TABLE comment (
   PRIMARY KEY (id),
   KEY idx_article_create (article_id, create_time),
   KEY idx_parent (parent_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf2mb4 COMMENT='评论';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='评论';
