@@ -1,7 +1,6 @@
 package com.vv.blog.comment.controller;
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vv.blog.comment.dto.req.CommentCreateReqDTO;
 import com.vv.blog.comment.dto.req.CommentPageReqDTO;
@@ -10,6 +9,7 @@ import com.vv.blog.comment.dto.resp.CommentWithRepliesRespDTO;
 import com.vv.blog.comment.service.CommentService;
 import com.vv.blog.result.Result;
 import com.vv.blog.result.Results;
+import com.vv.blog.visitorlog.util.IpUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,7 @@ public class CommentController {
     public Result<Long> create(@PathVariable Long articleId,
                                @Valid @RequestBody CommentCreateReqDTO req,
                                HttpServletRequest request) {
-        return Results.success(commentService.create(articleId, req, extractIp(request)));
+        return Results.success(commentService.create(articleId, req, IpUtils.getClientIp(request)));
     }
 
     /** 文章评论分页（带前 5 条回复） */
@@ -57,21 +57,5 @@ public class CommentController {
     public Result<Void> delete(@PathVariable Long id) {
         commentService.delete(id);
         return Results.success();
-    }
-
-    private String extractIp(HttpServletRequest request) {
-        String ip = request.getHeader("X-Forwarded-For");
-        if (StrUtil.isNotBlank(ip) && !"unknown".equalsIgnoreCase(ip)) {
-            int comma = ip.indexOf(',');
-            if (comma > 0) {
-                ip = ip.substring(0, comma);
-            }
-            return ip.trim();
-        }
-        ip = request.getHeader("X-Real-IP");
-        if (StrUtil.isNotBlank(ip) && !"unknown".equalsIgnoreCase(ip)) {
-            return ip.trim();
-        }
-        return request.getRemoteAddr();
     }
 }

@@ -1,0 +1,20 @@
+CREATE TABLE visitor_log (
+  id           BIGINT       NOT NULL AUTO_INCREMENT,
+  ip           VARCHAR(64)  NOT NULL             COMMENT '访客 IP（与 comment.author_ip 一致，存全量）',
+  ip_hash      INT          NOT NULL             COMMENT 'IP 哈希（聚合统计用，避免运行时对 IP 做 hash）',
+  path         VARCHAR(500) NOT NULL             COMMENT 'SPA 路由路径，如 /article/123',
+  route_name   VARCHAR(50)            DEFAULT NULL COMMENT '命名路由，如 article-detail',
+  article_id   BIGINT                 DEFAULT NULL COMMENT '若为文章详情，记录文章 id（前端解析后传入）',
+  referer      VARCHAR(500)           DEFAULT NULL COMMENT 'Referer',
+  user_agent   VARCHAR(500)           DEFAULT NULL COMMENT 'UA（截断至 500）',
+  user_id      BIGINT                 DEFAULT NULL COMMENT '若登录则记录',
+  session_id   VARCHAR(64)            DEFAULT NULL COMMENT '前端 localStorage 生成的会话指纹',
+  create_time  DATETIME     NOT NULL,
+  update_time  DATETIME     NOT NULL,
+  del_flag     TINYINT      NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_create_time (create_time),
+  KEY idx_ip_time (ip, create_time),
+  KEY idx_article (article_id),
+  KEY idx_ip_hash (ip_hash)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='访客日志';
