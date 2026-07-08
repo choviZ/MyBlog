@@ -1,18 +1,20 @@
 <template>
   <div class="relative">
-    <!-- Hero -->
+    <!-- Hero + 弹幕 -->
     <section class="relative overflow-hidden">
-      <div class="relative max-w-4xl mx-auto px-6 py-20 md:py-28 flex flex-col items-center text-center">
-        <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-lg mb-6 ring-2 ring-white/80">
-          <img src="/xiaren.png" alt="头像" class="w-full h-full object-cover" />
+      <DanmakuPlayer>
+        <div class="relative max-w-4xl mx-auto px-6 py-20 md:py-28 flex flex-col items-center text-center">
+          <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-lg mb-6 ring-2 ring-white/80">
+            <img src="/xiaren.png" alt="头像" class="w-full h-full object-cover" />
+          </div>
+          <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+            vv9的小站
+          </h1>
+          <p class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed">
+            白天写代码,晚上写点别的。
+          </p>
         </div>
-        <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-          vv9的小站
-        </h1>
-        <p class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed">
-          白天写代码,晚上写点别的。
-        </p>
-      </div>
+      </DanmakuPlayer>
     </section>
 
     <!-- 最新文章 -->
@@ -128,6 +130,7 @@ import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/preview.css'
 import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
+import DanmakuPlayer from '@/components/DanmakuPlayer.vue'
 
 const router = useRouter()
 const articles = ref([])

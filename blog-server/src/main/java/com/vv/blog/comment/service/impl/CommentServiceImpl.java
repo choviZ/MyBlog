@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vv.blog.article.dao.entity.ArticleDO;
 import com.vv.blog.article.dao.mapper.ArticleMapper;
 import com.vv.blog.article.enums.ArticleStatusEnum;
+import com.vv.blog.common.GuestNameUtils;
 import com.vv.blog.common.RateLimiter;
 import com.vv.blog.comment.dao.entity.CommentDO;
 import com.vv.blog.comment.dao.mapper.CommentMapper;
@@ -87,7 +88,7 @@ public class CommentServiceImpl implements CommentService {
             comment.setUserId(StpUtil.getLoginIdAsLong());
             comment.setAuthorName("博主");
         } else {
-            comment.setAuthorName(generateGuestName(ip));
+            comment.setAuthorName(GuestNameUtils.generate(ip));
         }
 
         commentMapper.insert(comment);
@@ -196,13 +197,5 @@ public class CommentServiceImpl implements CommentService {
         }
         List<CommentDO> targets = commentMapper.selectBatchIds(ids);
         return targets.stream().collect(Collectors.toMap(CommentDO::getId, CommentDO::getAuthorName));
-    }
-
-    private String generateGuestName(String ip) {
-        if (StrUtil.isBlank(ip)) {
-            return "访客";
-        }
-        int hash = ip.hashCode() & 0xFFFF;
-        return "访客_" + String.format("%04x", hash);
     }
 }

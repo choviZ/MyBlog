@@ -39,7 +39,12 @@ public enum BaseErrorCode implements IErrorCode {
     // ========== 评论模块 ==========
     COMMENT_NOT_FOUND("H000001", "评论不存在"),
     RATE_LIMIT_EXCEEDED("H000002", "操作过于频繁，请稍后再试"),
-    COMMENT_ARTICLE_MISMATCH("H000003", "评论与文章不匹配");
+    COMMENT_ARTICLE_MISMATCH("H000003", "评论与文章不匹配"),
+
+    // ========== 弹幕模块 ==========
+    DANMAKU_SENSITIVE("I000001", "弹幕包含敏感词"),
+    DANMAKU_RATE_LIMIT("I000002", "发送过于频繁，请稍后再试"),
+    DANMAKU_NOT_FOUND("I000003", "弹幕不存在");
 
     private final String code;
 

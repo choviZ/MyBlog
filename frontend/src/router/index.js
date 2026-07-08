@@ -15,6 +15,7 @@ import NoteList from '../views/admin/NoteList.vue'
 import CommentList from '../views/admin/CommentList.vue'
 import ImageList from '../views/admin/ImageList.vue'
 import VisitorLog from '../views/admin/VisitorLog.vue'
+import DanmakuList from '../views/admin/DanmakuList.vue'
 import { recordVisit } from '../api/visitorLog'
 
 /**
@@ -62,6 +63,7 @@ const routes = [
       { path: 'comments', name: 'admin-comments', component: CommentList },
       { path: 'images', name: 'admin-images', component: ImageList },
       { path: 'visitor-logs', name: 'admin-visitor-logs', component: VisitorLog },
+      { path: 'danmaku', name: 'admin-danmaku', component: DanmakuList },
     ],
   },
 ]

@@ -49,6 +49,7 @@ import {
   ChatbubblesOutline,
   ImageOutline,
   AnalyticsOutline,
+  SendOutline,
 } from '@vicons/ionicons5'
 import { useUserStore } from '@/stores/user'
 import { logout as logoutApi } from '@/api/auth'
@@ -84,6 +85,7 @@ const menuOptions = [
   { label: '评论管理', key: 'admin-comments', icon: renderIcon(ChatbubblesOutline) },
   { label: '图片管理', key: 'admin-images', icon: renderIcon(ImageOutline) },
   { label: '访客日志', key: 'admin-visitor-logs', icon: renderIcon(AnalyticsOutline) },
+  { label: '弹幕管理', key: 'admin-danmaku', icon: renderIcon(SendOutline) },
 ]
 
 const userMenuOptions = [
