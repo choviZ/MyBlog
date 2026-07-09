@@ -32,6 +32,7 @@
         <hutool.version>5.8.32</hutool.version>
         <sa-token.version>1.39.0</sa-token.version>
         <aws-sdk.version>2.28.16</aws-sdk.version>
+        <sensitive-word.version>0.20.0</sensitive-word.version>
     </properties>
 
     <dependencyManagement>
@@ -72,6 +73,12 @@
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
             <version>${hutool.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.houbb</groupId>
+            <artifactId>sensitive-word</artifactId>
+            <version>${sensitive-word.version}</version>
         </dependency>
 
         <dependency>

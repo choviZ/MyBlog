@@ -1,5 +1,6 @@
 package com.vv.blog.common;
 
+import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
@@ -13,21 +14,22 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * 敏感词过滤器：启动时从 classpath:sensitive-words.txt 加载词表（一行一个词）。
- * 词表文件不存在或为空时，过滤器不生效（contains 永远返回 false）。
- * 词表修改后需重启应用生效。
+ * 敏感词过滤器：内置词库（houbb/sensitive-word，覆盖涉政/色情/辱骂及拼音/变体）
+ * 叠加自定义词表（classpath:sensitive-words.txt，覆盖广告/URL/导流等博客常见 spam）。
+ * <p>
+ * 两路独立检查，任一命中即拒绝。自定义词表修改后需重启应用生效。
  */
 @Slf4j
 @Component
 public class SensitiveWordFilter {
 
-    private Set<String> words = Collections.emptySet();
+    private Set<String> customWords = Collections.emptySet();
 
     @PostConstruct
     public void init() {
         ClassPathResource resource = new ClassPathResource("sensitive-words.txt");
         if (!resource.exists()) {
-            log.warn("sensitive-words.txt not found in classpath, sensitive filter disabled");
+            log.warn("sensitive-words.txt not found in classpath, custom words disabled");
             return;
         }
         Set<String> loaded = new HashSet<>();
@@ -44,22 +46,30 @@ public class SensitiveWordFilter {
             log.error("load sensitive-words.txt failed: {}", e.getMessage());
             return;
         }
-        this.words = loaded;
-        log.info("loaded {} sensitive words", loaded.size());
+        this.customWords = loaded;
+        log.info("loaded {} custom sensitive words (on top of built-in library)", loaded.size());
     }
 
     /**
-     * 检查内容是否包含任一敏感词（大小写不敏感）。
+     * 检查内容是否包含敏感词：内置词库 OR 自定义词表，任一命中即返回 true。
      *
      * @param content 待检查文本
      * @return true 表示命中敏感词，应拒绝
      */
     public boolean contains(String content) {
-        if (content == null || content.isEmpty() || words.isEmpty()) {
+        if (content == null || content.isEmpty()) {
+            return false;
+        }
+        // 内置词库（含拼音/变体识别）
+        if (SensitiveWordHelper.contains(content)) {
+            return true;
+        }
+        // 自定义词表（广告/URL/导流类，简单 contains 即可）
+        if (customWords.isEmpty()) {
             return false;
         }
         String lower = content.toLowerCase();
-        for (String w : words) {
+        for (String w : customWords) {
             if (lower.contains(w)) {
                 return true;
             }
