@@ -54,6 +54,11 @@ const routes = [
       { path: 'danmaku', name: 'admin-danmaku', component: () => import('../views/admin/DanmakuList.vue') },
     ],
   },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('../views/NotFound.vue'),
+  },
 ]
 
 const router = createRouter({
