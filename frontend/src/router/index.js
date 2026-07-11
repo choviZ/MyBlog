@@ -30,6 +30,7 @@ const routes = [
       { path: 'article', name: 'article', component: Article },
       { path: 'article/:id', name: 'article-detail', component: ArticleDetail },
       { path: 'notes', name: 'notes', component: Notes },
+      { path: 'search', name: 'search', component: () => import('../views/Search.vue') },
     ],
   },
   {

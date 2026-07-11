@@ -14,8 +14,20 @@
                 @update:value="handleSelect"
             />
 
-            <!-- 右：控制台入口 -->
-            <div class="shrink-0 flex items-center justify-end gap-3 md:mx-2">
+            <!-- 右：搜索 + 控制台入口 -->
+            <div class="shrink-0 flex items-center justify-end gap-2 md:gap-3 md:mx-2">
+                <div class="flex items-center gap-1.5 bg-white/70 backdrop-blur-md rounded-full shadow-sm pl-4 pr-3 py-1.5 hover:shadow-md transition-all">
+                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input
+                        v-model="searchKw"
+                        type="text"
+                        placeholder="搜索..."
+                        class="bg-transparent border-0 outline-none focus:outline-none text-sm text-slate-700 placeholder-slate-400 w-20 md:w-40"
+                        @keyup.enter="goSearch"
+                    />
+                </div>
                 <n-button text :focusable="false" title="管理员登录" @click="goLogin">
                     <template #icon>
                         <n-icon size="22">
@@ -34,11 +46,20 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
 const route = useRoute()
+
+const searchKw = ref(route.query.q || '')
+
+/** 顶栏搜索框回车:跳转搜索结果页并携带 q 参数。 */
+function goSearch() {
+    const q = searchKw.value.trim()
+    if (!q) return
+    router.push({ name: 'search', query: { q } })
+}
 
 const menuOptions = [
     { label: '首页', key: 'home' },

@@ -73,7 +73,10 @@ public class ArticleServiceImpl implements ArticleService {
         LambdaQueryWrapper<ArticleDO> qw = new LambdaQueryWrapper<ArticleDO>()
                 .eq(req.getStatus() != null, ArticleDO::getStatus, req.getStatus())
                 .eq(req.getCategoryId() != null, ArticleDO::getCategoryId, req.getCategoryId())
-                .like(StrUtil.isNotBlank(req.getKeyword()), ArticleDO::getTitle, req.getKeyword())
+
+                .and(StrUtil.isNotBlank(req.getKeyword()),
+                        w -> w.like(ArticleDO::getTitle, req.getKeyword())
+                              .or().like(ArticleDO::getSummary, req.getKeyword()))
                 .orderByDesc(ArticleDO::getCreateTime);
 
         IPage<ArticleDO> result = articleMapper.selectPage(page, qw);
