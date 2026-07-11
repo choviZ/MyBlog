@@ -53,6 +53,7 @@ import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/preview.css'
 import { getArticleDetail } from '@/api/article'
 import CommentSection from '@/components/CommentSection.vue'
+import { useSeo } from '@/composables/useSeo'
 
 const route = useRoute()
 const article = ref(null)
@@ -96,6 +97,7 @@ onMounted(async () => {
   loading.value = true
   try {
     article.value = await getArticleDetail(route.params.id)
+    useSeo({ title: article.value.title, description: article.value.summary })
     // 等待 MdPreview 渲染完成，DOM 中才有标题节点可抓
     await nextTick()
     buildOutline()

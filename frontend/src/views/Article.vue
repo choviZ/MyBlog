@@ -92,6 +92,9 @@ import { useRouter } from 'vue-router'
 import { NSpin, NPagination } from 'naive-ui'
 import { pageArticles } from '@/api/article'
 import { getCategoryList } from '@/api/category'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({ title: '文章', description: '浏览所有公开发布的内容' })
 
 const router = useRouter()
 

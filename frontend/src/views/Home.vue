@@ -131,6 +131,9 @@ import 'md-editor-v3/lib/preview.css'
 import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
 import DanmakuPlayer from '@/components/DanmakuPlayer.vue'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo()
 
 const router = useRouter()
 const articles = ref([])

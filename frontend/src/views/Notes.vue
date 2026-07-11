@@ -68,6 +68,9 @@ import { NSpin, NPagination, NImage, NImageGroup } from 'naive-ui'
 import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/preview.css'
 import { pageNotes } from '@/api/note'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({ title: '小计', description: '三言两语，随手记下的碎片' })
 
 const notes = ref([])
 const loading = ref(false)
