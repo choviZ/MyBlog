@@ -53,6 +53,7 @@ const routes = [
       { path: 'images', name: 'admin-images', component: () => import('../views/admin/ImageList.vue') },
       { path: 'visitor-logs', name: 'admin-visitor-logs', component: () => import('../views/admin/VisitorLog.vue') },
       { path: 'danmaku', name: 'admin-danmaku', component: () => import('../views/admin/DanmakuList.vue') },
+      { path: 'site-config', name: 'admin-site-config', component: () => import('../views/admin/SiteConfig.vue') },
     ],
   },
   {

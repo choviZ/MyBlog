@@ -50,6 +50,7 @@ import {
   ImageOutline,
   AnalyticsOutline,
   SendOutline,
+  SettingsOutline,
 } from '@vicons/ionicons5'
 import { useUserStore } from '@/stores/user'
 import { logout as logoutApi } from '@/api/auth'
@@ -86,6 +87,7 @@ const menuOptions = [
   { label: '图片管理', key: 'admin-images', icon: renderIcon(ImageOutline) },
   { label: '访客日志', key: 'admin-visitor-logs', icon: renderIcon(AnalyticsOutline) },
   { label: '弹幕管理', key: 'admin-danmaku', icon: renderIcon(SendOutline) },
+  { label: '站点配置', key: 'admin-site-config', icon: renderIcon(SettingsOutline) },
 ]
 
 const userMenuOptions = [

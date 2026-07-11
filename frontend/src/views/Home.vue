@@ -8,10 +8,13 @@
             <img src="/xiaren.png" alt="头像" class="w-full h-full object-cover" />
           </div>
           <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-            vv9的小站
+            {{ siteConfig.siteName }}
           </h1>
-          <p class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed">
-            行到水穷处，坐看云起时。
+          <p
+            v-if="siteConfig.slogan"
+            class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed"
+          >
+            {{ siteConfig.slogan }}
           </p>
         </div>
       </DanmakuPlayer>
@@ -130,12 +133,14 @@ import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/preview.css'
 import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
+import { getSiteConfig } from '@/api/siteConfig'
 import DanmakuPlayer from '@/components/DanmakuPlayer.vue'
 import { useSeo } from '@/composables/useSeo'
 
 useSeo()
 
 const router = useRouter()
+const siteConfig = ref({ siteName: 'vv9的小站', slogan: '行到水穷处，坐看云起时。' })
 const articles = ref([])
 const loading = ref(false)
 const notes = ref([])
@@ -182,7 +187,23 @@ async function fetchLatestNotes() {
   }
 }
 
+/**
+ * 拉取站点配置并覆盖默认值,同时同步 SEO(title/description)。
+ * 接口失败时保留 ref 初始默认值,首页不白屏。
+ */
+async function fetchSiteConfig() {
+  try {
+    const data = await getSiteConfig()
+    siteConfig.value = {
+      siteName: data.siteName || siteConfig.value.siteName,
+      slogan: data.slogan ?? '',
+    }
+    useSeo({ siteName: siteConfig.value.siteName, description: siteConfig.value.slogan })
+  } catch { /* 静默,保留默认值 */ }
+}
+
 onMounted(() => {
+  fetchSiteConfig()
   fetchLatest()
   fetchLatestNotes()
 })
