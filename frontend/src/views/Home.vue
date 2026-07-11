@@ -11,7 +11,7 @@
             vv9的小站
           </h1>
           <p class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed">
-            白天写代码,晚上写点别的。
+            行到水穷处，坐看云起时。
           </p>
         </div>
       </DanmakuPlayer>
