@@ -10,17 +10,31 @@ body,
 }
 
 body {
+  overflow-x: hidden;
   background-color: #f8fafc;
   background-image: radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0);
   background-size: 24px 24px;
-  background-attachment: fixed;
-  overflow-x: hidden;
 }
 
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #0f172a;
     background-image: radial-gradient(circle at 1px 1px, #334155 1px, transparent 0);
-    background-size: 24px 24px;
   }
+}
+
+/* 光晕 */
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(59,130,246,.08),
+      transparent 35%
+    );
+  animation: glow 8s ease-in-out infinite;
+  z-index:1;
 }

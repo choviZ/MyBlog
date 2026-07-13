@@ -1,127 +1,112 @@
 <template>
-  <div class="relative">
-    <!-- Hero + 弹幕 -->
-    <section class="relative overflow-hidden">
-      <DanmakuPlayer>
-        <div class="relative max-w-4xl mx-auto px-6 py-20 md:py-28 flex flex-col items-center text-center">
-          <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-lg mb-6 ring-2 ring-white/80">
-            <img src="/xiaren.png" alt="头像" class="w-full h-full object-cover" />
-          </div>
-          <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-            {{ siteConfig.siteName }}
-          </h1>
-          <p
-            v-if="siteConfig.slogan"
-            class="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed"
-          >
-            {{ siteConfig.slogan }}
-          </p>
-        </div>
-      </DanmakuPlayer>
-    </section>
-
-    <!-- 最新文章 -->
-    <section class="max-w-4xl mx-auto px-6 py-12">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xl font-semibold text-slate-900">最新文章</h2>
-        <button
-          class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
-          @click="goArticles"
-        >
-          查看全部
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-
-      <n-spin :show="loading">
-        <div
-          v-if="articles.length === 0 && !loading"
-          class="text-center text-slate-400 py-16"
-        >
-          暂无文章
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden article-list">
-          <div
-            v-for="article in articles"
-            :key="article.id"
-            class="article-item group flex gap-5 px-6 py-5 cursor-pointer transition-colors duration-200 hover:bg-slate-50/70"
-            @click="goDetail(article.id)"
-          >
-            <div class="flex-1 min-w-0 flex flex-col">
-              <h3 class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors">
-                {{ article.title }}
-              </h3>
-              <p
-                v-if="article.summary"
-                class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2"
-              >
-                {{ article.summary }}
+  <div class="page">
+    <div class="dot-background"></div>
+    <div class="content">
+      <div class="relative">
+        <!-- Hero + 弹幕 -->
+        <section class="relative overflow-hidden">
+          <DanmakuPlayer>
+            <div class="relative max-w-4xl mx-auto px-6 py-20 md:py-28 flex flex-col items-center text-center">
+              <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-lg mb-6 ring-2 ring-white/80">
+                <img src="/xiaren.png" alt="头像" class="avatar w-full h-full object-cover" />
+              </div>
+              <h1 class="title text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+                <div class="duration-300 ease-out inline-block hover:scale-105">
+                  {{ siteConfig.siteName }}
+                </div>
+              </h1>
+              <p v-if="siteConfig.slogan"
+                class="slogan mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed">
+                {{ siteConfig.slogan }}
               </p>
-              <div class="mt-auto flex items-center gap-4 text-xs text-slate-400">
-                <span>{{ formatDate(article.createTime) }}</span>
-                <span class="inline-flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                  {{ article.viewCount }}
-                </span>
+            </div>
+          </DanmakuPlayer>
+        </section>
+
+        <!-- 最新文章 -->
+        <section class="max-w-4xl mx-auto px-6 py-12">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-semibold text-slate-900">最新文章</h2>
+            <button
+              class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
+              @click="goArticles">
+              查看全部
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <n-spin :show="loading">
+            <div v-if="articles.length === 0 && !loading" class="text-center text-slate-400 py-16">
+              暂无文章
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden article-list">
+              <div v-for="article in articles" :key="article.id"
+                class="article-item group flex gap-5 px-6 py-5 cursor-pointer transition-colors duration-200 hover:bg-slate-50/70"
+                @click="goDetail(article.id)">
+                <div class="flex-1 min-w-0 flex flex-col">
+                  <h3
+                    class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors">
+                    {{ article.title }}
+                  </h3>
+                  <p v-if="article.summary" class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2">
+                    {{ article.summary }}
+                  </p>
+                  <div class="mt-auto flex items-center gap-4 text-xs text-slate-400">
+                    <span>{{ formatDate(article.createTime) }}</span>
+                    <span class="inline-flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                      {{ article.viewCount }}
+                    </span>
+                  </div>
+                </div>
+
+                <div v-if="article.coverUrl" class="shrink-0 w-40 h-28 rounded-lg overflow-hidden bg-slate-100">
+                  <img :src="article.coverUrl"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                </div>
               </div>
             </div>
-
-            <div
-              v-if="article.coverUrl"
-              class="shrink-0 w-40 h-28 rounded-lg overflow-hidden bg-slate-100"
-            >
-              <img
-                :src="article.coverUrl"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-            </div>
+          </n-spin>
+        </section>
+        <!-- 最近小计 -->
+        <section class="max-w-4xl mx-auto px-6 py-12">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-semibold text-slate-900">最近小计</h2>
+            <button
+              class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
+              @click="goNotes">
+              查看全部
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
-        </div>
-      </n-spin>
-    </section>
-    <!-- 最近小计 -->
-    <section class="max-w-4xl mx-auto px-6 py-12">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xl font-semibold text-slate-900">最近小计</h2>
-        <button
-          class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
-          @click="goNotes"
-        >
-          查看全部
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+
+          <n-spin :show="noteLoading">
+            <div v-if="notes.length === 0 && !noteLoading" class="text-center text-slate-400 py-16">
+              暂无小计
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden note-list">
+              <div v-for="note in notes" :key="note.id" class="note-item px-6 py-4">
+                <MdPreview :model-value="note.content || ''" class="note-md" />
+                <div class="mt-2 text-xs text-slate-400">
+                  {{ formatDate(note.createTime) }}
+                </div>
+              </div>
+            </div>
+          </n-spin>
+        </section>
       </div>
-
-      <n-spin :show="noteLoading">
-        <div
-          v-if="notes.length === 0 && !noteLoading"
-          class="text-center text-slate-400 py-16"
-        >
-          暂无小计
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden note-list">
-          <div
-            v-for="note in notes"
-            :key="note.id"
-            class="note-item px-6 py-4"
-          >
-            <MdPreview :model-value="note.content || ''" class="note-md" />
-            <div class="mt-2 text-xs text-slate-400">
-              {{ formatDate(note.createTime) }}
-            </div>
-          </div>
-        </div>
-      </n-spin>
-    </section>
+    </div>
   </div>
 </template>
 
@@ -216,24 +201,89 @@ onMounted(() => {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.article-list .article-item + .article-item {
+
+.article-list .article-item+.article-item {
   border-top: 1px solid #e5e7eb;
 }
-.note-list .note-item + .note-item {
+
+.note-list .note-item+.note-item {
   border-top: 1px solid #e5e7eb;
 }
+
 .note-md :deep(.md-editor-preview) {
   font-size: 0.875rem;
   padding: 0;
 }
+
 .note-md :deep(.md-editor-preview img) {
   max-width: 100%;
   border-radius: 6px;
+}
+
+/* 关键帧：呼吸效果 */
+@keyframes breathing {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.avatar {
+  animation: breathing 3s ease-in-out infinite;
+}
+
+/* 渐入效果 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  animation: fadeUp .8s ease forwards;
+}
+
+/* 模糊渐入 */
+@keyframes fadeBlurUp {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.slogan {
+  opacity: 0;
+
+  animation:
+    fadeBlurUp .8s ease forwards;
+
+  animation-delay: .4s;
 }
 </style>
