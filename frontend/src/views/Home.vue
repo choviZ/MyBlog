@@ -95,12 +95,9 @@
               暂无小计
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden note-list">
+            <div class="rounded-2xl overflow-hidden note-list">
               <div v-for="note in notes" :key="note.id" class="note-item px-6 py-4">
-                <MdPreview :model-value="note.content || ''" class="note-md" />
-                <div class="mt-2 text-xs text-slate-400">
-                  {{ formatDate(note.createTime) }}
-                </div>
+                <NoteContent :note="note" :ref="el => { if (el) noteRefs[note.id] = el }" />
               </div>
             </div>
           </n-spin>
@@ -111,15 +108,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { NSpin } from 'naive-ui'
-import { MdPreview } from 'md-editor-v3'
-import 'md-editor-v3/lib/preview.css'
 import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
 import { getSiteConfig } from '@/api/siteConfig'
 import DanmakuPlayer from '@/components/DanmakuPlayer.vue'
+import NoteContent from '@/components/NoteContent.vue'
 import { useSeo } from '@/composables/useSeo'
 
 useSeo()
@@ -130,6 +126,7 @@ const articles = ref([])
 const loading = ref(false)
 const notes = ref([])
 const noteLoading = ref(false)
+const noteRefs = {}
 
 function formatDate(d) {
   if (!d) return '-'
@@ -166,7 +163,15 @@ async function fetchLatestNotes() {
   noteLoading.value = true
   try {
     const res = await pageNotes({ current: 1, size: 5 })
-    notes.value = res.records
+    notes.value = res.records.map(n => ({
+      ...n,
+      _expanded: false,
+      _hasOverflow: false,
+      _fullHeight: 0,
+      _revealing: false,
+    }))
+    await nextTick()
+    Object.values(noteRefs).forEach(c => c.checkOverflow())
   } finally {
     noteLoading.value = false
   }
@@ -213,19 +218,26 @@ onMounted(() => {
   border-top: 1px solid #e5e7eb;
 }
 
+.note-list {
+  background: #fcfdff;
+  border: 1px solid #eef2f7;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, .03),
+    0 8px 24px rgba(15, 23, 42, .04);
+  transition:
+    box-shadow .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .28s cubic-bezier(.22, 1, .36, 1);
+}
+
+.note-list:hover {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .07);
+  border-color: #dbeafe;
+}
+
 .note-list .note-item+.note-item {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #eef2f7;
 }
 
-.note-md :deep(.md-editor-preview) {
-  font-size: 0.875rem;
-  padding: 0;
-}
-
-.note-md :deep(.md-editor-preview img) {
-  max-width: 100%;
-  border-radius: 6px;
-}
 
 /* 关键帧：呼吸效果 */
 @keyframes breathing {
