@@ -24,12 +24,30 @@
           >
             <div class="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-white border-2 border-slate-300 shadow-sm" />
 
-            <div class="text-xs text-slate-400 mb-2">
-              {{ formatDate(note.createTime) }}
-            </div>
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4 note-card">
+              <div
+                class="note-content"
+                :class="{
+                  'note-clamped': !note._expanded,
+                  'note-expanded': note._expanded && note._fullHeight
+                }"
+                :ref="el => setContentRef(note.id, el)"
+                :style="note._expanded && note._fullHeight
+                  ? { maxHeight: note._fullHeight + 'px' }
+                  : {}"
+              >
+                <div class="note-content-inner" :class="{ 'content-reveal': note._revealing }">
+                  <MdPreview :model-value="note.content || ''" class="note-md" />
+                </div>
+                <div v-if="!note._expanded && note._hasOverflow" class="note-fade" />
+              </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4">
-              <MdPreview :model-value="note.content || ''" class="note-md" />
+              <div v-if="note._hasOverflow" class="flex justify-end mt-2">
+                <button class="expand-btn" @click="toggleExpand(note)">
+                  <span>{{ note._expanded ? '收起' : '展开全文' }}</span>
+                  <span class="expand-arrow" :class="{ 'arrow-up': note._expanded }">→</span>
+                </button>
+              </div>
 
               <div v-if="note.images?.length" class="note-images mt-3">
                 <n-image-group>
@@ -44,6 +62,10 @@
                     />
                   </div>
                 </n-image-group>
+              </div>
+
+              <div class="flex justify-end mt-3">
+                <span class="text-xs text-slate-400">{{ formatDate(note.createTime) }}</span>
               </div>
             </div>
           </div>
@@ -63,7 +85,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { NSpin, NPagination, NImage, NImageGroup } from 'naive-ui'
 import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/preview.css'
@@ -78,6 +100,8 @@ const currentPage = ref(1)
 const pageSize = ref(10)
 const total = ref(0)
 
+const contentRefs = {}
+
 function formatDate(d) {
   if (!d) return '-'
   return new Date(d).toLocaleString('zh-CN', { hour12: false })
@@ -89,6 +113,80 @@ function gridClass(count) {
   return 'grid-cols-3 max-w-lg'
 }
 
+function setContentRef(id, el) {
+  if (el) {
+    contentRefs[id] = el
+  } else {
+    delete contentRefs[id]
+  }
+}
+
+async function toggleExpand(note) {
+  const el = contentRefs[note.id]
+  if (!el) return
+
+  if (note._expanded) {
+    // 收起
+    const inner = el.querySelector('.note-content-inner')
+    note._revealing = false
+
+    // 内层先淡出（走 base .note-content-inner 的 transition: 0.25s）
+    if (inner) {
+      inner.style.opacity = '0'
+      inner.style.transform = 'translateY(4px)'
+    }
+
+    // 等内层淡出起跑后再收高度
+    setTimeout(() => {
+      note._expanded = false
+      // 等 max-height 收起动画结束后清除 inline styles，恢复摘要可见
+      setTimeout(() => {
+        if (inner) {
+          inner.style.opacity = ''
+          inner.style.transform = ''
+        }
+      }, 400)
+    }, 60)
+  } else {
+    // 展开：先测量真实内容高度
+    el.style.transition = 'none'
+    el.style.maxHeight = 'none'
+    const fullHeight = el.scrollHeight
+    el.style.maxHeight = ''
+    el.offsetHeight // force reflow
+    el.style.transition = ''
+
+    note._fullHeight = fullHeight
+    // 触发 max-height 展开动画
+    note._expanded = true
+    await nextTick()
+
+    // 内层：先设置起始态（无 transition，瞬间生效），再切到 .content-reveal 做浮现
+    const inner = el.querySelector('.note-content-inner')
+    if (inner) {
+      inner.style.transition = 'none'
+      inner.style.opacity = '0'
+      inner.style.transform = 'translateY(8px)'
+      inner.offsetHeight // force reflow，锁定起始态
+      inner.style.transition = ''
+      inner.style.opacity = ''
+      inner.style.transform = ''
+      note._revealing = true
+    }
+  }
+}
+
+function checkOverflow() {
+  setTimeout(() => {
+    notes.value.forEach(note => {
+      const el = contentRefs[note.id]
+      if (el && el.scrollHeight > el.clientHeight + 2) {
+        note._hasOverflow = true
+      }
+    })
+  }, 200)
+}
+
 async function fetchNotes() {
   loading.value = true
   try {
@@ -96,8 +194,16 @@ async function fetchNotes() {
       current: currentPage.value,
       size: pageSize.value,
     })
-    notes.value = res.records
+    notes.value = res.records.map(n => ({
+      ...n,
+      _expanded: false,
+      _hasOverflow: false,
+      _fullHeight: 0,
+      _revealing: false,
+    }))
     total.value = res.total
+    await nextTick()
+    checkOverflow()
   } finally {
     loading.value = false
   }
@@ -119,5 +225,99 @@ onMounted(fetchNotes)
   width: 100%;
   height: 100%;
   aspect-ratio: 1 / 1;
+}
+
+/* ===== 外层：max-height 动画 ===== */
+
+.note-content {
+  overflow: hidden;
+  position: relative;
+  /* 收起时的过渡 */
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note-content.note-clamped {
+  max-height: 5em;
+}
+
+.note-content.note-expanded {
+  /* 展开时的过渡 (max-height 由 inline style 控制) */
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== 内层：opacity + translateY 浮现 ===== */
+
+.note-content-inner {
+  /* 收起态：正常显示摘要 */
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note-content-inner.content-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+/* ===== 渐变遮罩 ===== */
+
+.note-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== 展开/收起按钮 ===== */
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.875rem;
+  color: #0284c7;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 8px;
+  transition: color 0.2s;
+}
+
+.expand-btn:hover {
+  color: #0369a1;
+}
+
+.expand-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.expand-btn:hover .expand-arrow:not(.arrow-up) {
+  transform: translateX(2px);
+}
+
+.arrow-up {
+  transform: rotate(-90deg);
+}
+
+.expand-btn:hover .arrow-up {
+  transform: rotate(-90deg) translateX(-2px);
+}
+
+/* ===== 卡片 hover ===== */
+
+.note-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: #cbd5e1;
 }
 </style>
