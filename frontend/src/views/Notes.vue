@@ -24,7 +24,7 @@
           >
             <div class="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-white border-2 border-slate-300 shadow-sm" />
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4 note-card">
+            <div class="rounded-2xl px-5 py-4 note-card">
               <div
                 class="note-content"
                 :class="{
@@ -268,7 +268,7 @@ onMounted(fetchNotes)
   left: 0;
   right: 0;
   height: 50px;
-  background: linear-gradient(transparent, white);
+  background: linear-gradient(transparent, #fcfdff);
   pointer-events: none;
   transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -285,7 +285,7 @@ onMounted(fetchNotes)
   border: none;
   cursor: pointer;
   padding: 2px 8px;
-  transition: color 0.2s;
+  transition: color .2s cubic-bezier(.22, 1, .36, 1);
 }
 
 .expand-btn:hover {
@@ -294,7 +294,7 @@ onMounted(fetchNotes)
 
 .expand-arrow {
   display: inline-block;
-  transition: transform 0.2s ease;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
 }
 
 .expand-btn:hover .expand-arrow:not(.arrow-up) {
@@ -309,15 +309,23 @@ onMounted(fetchNotes)
   transform: rotate(-90deg) translateX(-2px);
 }
 
-/* ===== 卡片 hover ===== */
+/* ===== 卡片：Paper UI ===== */
 
 .note-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  background: #fcfdff;
+  border: 1px solid #eef2f7;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, .03),
+    0 8px 24px rgba(15, 23, 42, .04);
+  transition:
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .28s cubic-bezier(.22, 1, .36, 1);
 }
 
 .note-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  border-color: #cbd5e1;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .07);
+  border-color: #dbeafe;
 }
 </style>
