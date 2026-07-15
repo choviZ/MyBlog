@@ -76,10 +76,10 @@
             </div>
           </n-spin>
         </section>
-        <!-- 最近小计 -->
+        <!-- 最近小记 -->
         <section class="max-w-4xl mx-auto px-6 py-12">
           <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-semibold text-slate-900">最近小计</h2>
+            <h2 class="text-xl font-semibold text-slate-900">最近小记</h2>
             <button
               class="text-sm text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm hover:bg-white hover:shadow-md transition-all"
               @click="goNotes">
@@ -92,7 +92,7 @@
 
           <n-spin :show="noteLoading">
             <div v-if="notes.length === 0 && !noteLoading" class="text-center text-slate-400 py-16">
-              暂无小计
+              暂无小记
             </div>
 
             <div class="rounded-2xl overflow-hidden note-list">
