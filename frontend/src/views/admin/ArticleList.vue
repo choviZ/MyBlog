@@ -6,6 +6,7 @@
       :pagination="pagination"
       :loading="loading"
       :bordered="false"
+      scroll-x="850"
       remote
       @update:page="handlePageChange"
       @update:page-size="handlePageSizeChange"
@@ -27,6 +28,8 @@ const columns = [
   {
     title: '标题',
     key: 'title',
+    width: 180,
+    ellipsis: { tooltip: true },
     render(row) {
       return h(
         NButton,
@@ -38,16 +41,18 @@ const columns = [
   {
     title: '封面',
     key: 'coverUrl',
+    width: 80,
     render(row) {
       if (!row.coverUrl) return '-'
       return h(NImage, { src: row.coverUrl, width: 60, height: 40, objectFit: 'cover', previewSrc: row.coverUrl })
     },
   },
-  { title: '摘要', key: 'summary' },
-  { title: '分类', key: 'categoryId' },
+  { title: '摘要', key: 'summary', width: 150, ellipsis: { tooltip: true } },
+  { title: '分类', key: 'categoryId', width: 100 },
   {
     title: '发布时间',
     key: 'createTime',
+    width: 160,
     render(row) {
       if (!row.createTime) return '-'
       return new Date(row.createTime).toLocaleString('zh-CN', { hour12: false })
@@ -56,6 +61,7 @@ const columns = [
   {
     title: '状态',
     key: 'status',
+    width: 80,
     render(row) {
       return h(NTag, { type: row.status === 1 ? 'success' : 'warning', size: 'small' }, { default: () => row.status === 1 ? '已发布' : '草稿' })
     },
@@ -63,6 +69,7 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
+    width: 150,
     render(row) {
       return h(NSpace, null, {
         default: () => [

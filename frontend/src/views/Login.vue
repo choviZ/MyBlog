@@ -9,9 +9,9 @@
       </svg>
       返回前台
     </button>
-    <n-card class="h-[420px] w-[680px] flex justify-center items-center">
+    <n-card class="mx-4 w-full max-w-[680px] flex justify-center items-center">
       <h2 class="text-center mb-8">登录管理后台</h2>
-      <n-form ref="formRef" :model="loginInfo" size="large" label-placement="left" label-width="auto" class="w-[480px]">
+      <n-form ref="formRef" :model="loginInfo" size="large" :label-placement="labelPlacement" label-width="auto" class="w-full max-w-[480px]">
         <n-form-item path="username" label="用户名">
           <n-input type="text" v-model:value="loginInfo.username" placeholder="请输入用户名"/>
         </n-form-item>
@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { login } from '../api/auth';
 import { useMessage } from 'naive-ui'
@@ -40,6 +40,15 @@ const formRef = ref(null);
 const message = useMessage()
 const router = useRouter()
 const userStore = useUserStore()
+const windowWidth = ref(window.innerWidth)
+const labelPlacement = computed(() => windowWidth.value < 640 ? 'top' : 'left')
+
+function onResize() {
+  windowWidth.value = window.innerWidth
+}
+
+onMounted(() => window.addEventListener('resize', onResize))
+onUnmounted(() => window.removeEventListener('resize', onResize))
 
 function goHome() {
   router.push({ name: 'home' })

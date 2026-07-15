@@ -9,12 +9,13 @@
       :loading="loading"
       :bordered="false"
       :row-key="rowKey"
+      scroll-x="500"
       default-expand-all
     />
   </n-card>
 
   <n-modal v-model:show="showModal" :mask-closable="false">
-    <n-card style="width: 480px;" :title="editingId ? '编辑分类' : '新增分类'" :bordered="false" size="huge" role="dialog" aria-modal="true">
+    <n-card style="max-width: 480px; width: calc(100vw - 32px);" :title="editingId ? '编辑分类' : '新增分类'" :bordered="false" size="huge" role="dialog" aria-modal="true">
       <n-form ref="formRef" :model="formData" label-placement="left" label-width="80">
         <n-form-item label="分类名称" path="name">
           <n-input v-model:value="formData.name" placeholder="请输入分类名称" />
@@ -62,8 +63,8 @@ const formData = ref({ name: '', parentId: 0, sortOrder: 0 })
 const rowKey = (row) => row.id
 
 const columns = [
-  { title: '分类名称', key: 'name' },
-  { title: '排序', key: 'sortOrder', width: 100 },
+  { title: '分类名称', key: 'name', width: 180, ellipsis: { tooltip: true } },
+  { title: '排序', key: 'sortOrder', width: 80 },
   {
     title: '操作',
     key: 'actions',

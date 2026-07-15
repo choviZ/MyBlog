@@ -1,13 +1,13 @@
 <template>
   <n-card>
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-3">
       <h2 class="text-xl font-semibold">弹幕管理</h2>
-      <n-space>
-        <n-input v-model:value="filters.keyword" placeholder="内容（模糊）" clearable style="width: 200px" />
-        <n-date-picker v-model:value="dateRange" type="datetimerange" clearable style="width: 380px" />
+      <div class="flex flex-wrap gap-2">
+        <n-input v-model:value="filters.keyword" placeholder="内容（模糊）" clearable style="width: 100%; max-width: 200px" />
+        <n-date-picker v-model:value="dateRange" type="datetimerange" clearable style="width: 100%; max-width: 380px" />
         <n-button type="primary" @click="onSearch">查询</n-button>
         <n-button @click="onReset">重置</n-button>
-      </n-space>
+      </div>
     </div>
 
     <n-data-table
@@ -16,6 +16,7 @@
       :pagination="pagination"
       :loading="loading"
       :bordered="false"
+      scroll-x="750"
       remote
       @update:page="handlePageChange"
       @update:page-size="handlePageSizeChange"
@@ -35,6 +36,8 @@ const columns = [
   {
     title: '内容',
     key: 'content',
+    width: 200,
+    ellipsis: { tooltip: true },
     render(row) {
       return h('span', { class: 'break-all' }, row.content)
     },
@@ -42,6 +45,7 @@ const columns = [
   {
     title: '发送者',
     key: 'authorName',
+    width: 120,
     render(row) {
       const nodes = [h('span', null, row.authorName)]
       if (row.userId) {
@@ -50,10 +54,11 @@ const columns = [
       return h('div', null, nodes)
     },
   },
-  { title: 'IP', key: 'authorIp' },
+  { title: 'IP', key: 'authorIp', width: 140 },
   {
     title: '时间',
     key: 'createTime',
+    width: 160,
     render(row) {
       if (!row.createTime) return '-'
       return new Date(row.createTime).toLocaleString('zh-CN', { hour12: false })
@@ -62,6 +67,7 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
+    width: 80,
     render(row) {
       return h(NSpace, null, {
         default: () => [

@@ -2,7 +2,7 @@
   <n-card>
     <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
       <h2 class="text-xl font-semibold">图片管理</h2>
-      <n-space>
+      <div class="flex flex-wrap gap-2">
         <n-button
           size="small"
           :disabled="checkedKeys.length === 0 || downloading"
@@ -19,7 +19,7 @@
         >
           删除选中 ({{ checkedKeys.length }})
         </n-button>
-      </n-space>
+      </div>
     </div>
 
     <div class="flex items-center mb-4 gap-3 flex-wrap">
@@ -33,7 +33,7 @@
         placeholder="按路径关键词搜索"
         clearable
         size="small"
-        style="width: 240px"
+        style="width: 100%; max-width: 240px"
         @update:value="handleKeywordChange"
       />
       <n-text depth="3" class="text-sm">共 {{ pagination.itemCount }} 张</n-text>
@@ -48,6 +48,7 @@
       :row-key="(row) => row.key"
       :checked-row-keys="checkedKeys"
       :max-height="600"
+      scroll-x="800"
       remote
       @update:page="handlePageChange"
       @update:page-size="handlePageSizeChange"
@@ -94,7 +95,7 @@ const pagination = ref({
 })
 
 const columns = [
-  { type: 'selection' },
+  { type: 'selection', width: 40 },
   {
     title: '缩略图',
     key: 'url',
@@ -112,6 +113,8 @@ const columns = [
   {
     title: '路径',
     key: 'key',
+    width: 200,
+    ellipsis: { tooltip: true },
     render(row) {
       return h(
         NText,
@@ -123,7 +126,7 @@ const columns = [
   {
     title: '大小',
     key: 'size',
-    width: 100,
+    width: 80,
     render(row) {
       return formatSize(row.size)
     },
@@ -131,7 +134,7 @@ const columns = [
   {
     title: '上传时间',
     key: 'lastModified',
-    width: 180,
+    width: 160,
     render(row) {
       if (!row.lastModified) return '-'
       return new Date(row.lastModified).toLocaleString('zh-CN', { hour12: false })
@@ -140,7 +143,7 @@ const columns = [
   {
     title: '引用',
     key: 'referenced',
-    width: 100,
+    width: 80,
     render(row) {
       return h(
         NTag,
@@ -152,7 +155,7 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
-    width: 140,
+    width: 130,
     render(row) {
       return h(NSpace, { size: 'small' }, {
         default: () => [

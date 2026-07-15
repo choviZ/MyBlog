@@ -10,6 +10,7 @@
       :pagination="pagination"
       :loading="loading"
       :bordered="false"
+      scroll-x="600"
       remote
       @update:page="handlePageChange"
       @update:page-size="handlePageSizeChange"
@@ -31,6 +32,7 @@ const columns = [
   {
     title: '评论者',
     key: 'authorName',
+    width: 100,
     render(row) {
       const nodes = [h('span', null, row.authorName)]
       if (row.userId) {
@@ -42,6 +44,8 @@ const columns = [
   {
     title: '内容',
     key: 'content',
+    width: 160,
+    ellipsis: { tooltip: true },
     render(row) {
       const text = (row.content || '').slice(0, 60)
       return h('span', null, text + (row.content?.length > 60 ? '…' : ''))
@@ -50,6 +54,7 @@ const columns = [
   {
     title: '文章',
     key: 'articleId',
+    width: 70,
     render(row) {
       return h(
         NButton,
@@ -61,6 +66,7 @@ const columns = [
   {
     title: '时间',
     key: 'createTime',
+    width: 160,
     render(row) {
       if (!row.createTime) return '-'
       return new Date(row.createTime).toLocaleString('zh-CN', { hour12: false })
@@ -69,6 +75,7 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
+    width: 80,
     render(row) {
       return h(NSpace, null, {
         default: () => [

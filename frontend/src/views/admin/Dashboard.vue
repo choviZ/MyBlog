@@ -2,7 +2,7 @@
   <div>
     <h2 class="text-xl font-semibold mb-4">仪表盘</h2>
     <n-spin :show="loading">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <n-card v-for="card in cards" :key="card.key" class="shadow-sm">
           <div class="flex items-center gap-3">
             <div class="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" :class="card.iconWrap">

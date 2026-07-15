@@ -12,6 +12,7 @@
         :pagination="pagination"
         :loading="loading"
         :bordered="false"
+        scroll-x="650"
         remote
         @update:page="handlePageChange"
         @update:page-size="handlePageSizeChange"
@@ -22,7 +23,7 @@
       v-model:show="modalVisible"
       preset="card"
       :title="editingNote ? '编辑小计' : '写一条小计'"
-      style="width: 640px"
+      style="max-width: 640px; width: calc(100vw - 32px)"
     >
       <NoteEditor
         :note="editingNote"
@@ -50,6 +51,8 @@ const columns = [
   {
     title: '内容',
     key: 'content',
+    width: 250,
+    ellipsis: { tooltip: true },
     render(row) {
       const text = (row.content || '').replace(/[#*`>\-\[\]!]/g, '').slice(0, 60)
       return h('span', null, text + (row.content?.length > 60 ? '…' : ''))
@@ -58,6 +61,7 @@ const columns = [
   {
     title: '图片',
     key: 'images',
+    width: 80,
     render(row) {
       const count = row.images?.length || 0
       if (count === 0) return '0'
@@ -68,6 +72,7 @@ const columns = [
   {
     title: '创建时间',
     key: 'createTime',
+    width: 160,
     render(row) {
       if (!row.createTime) return '-'
       return new Date(row.createTime).toLocaleString('zh-CN', { hour12: false })
@@ -76,6 +81,7 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
+    width: 120,
     render(row) {
       return h(NSpace, null, {
         default: () => [

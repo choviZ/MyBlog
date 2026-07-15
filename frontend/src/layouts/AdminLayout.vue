@@ -10,14 +10,14 @@
     </n-layout-sider>
 
     <n-layout>
-      <n-layout-header bordered class="h-16 px-6 flex items-center justify-between">
-        <div class="text-base font-medium">{{ pageTitle }}</div>
-        <div class="flex items-center gap-4">
+      <n-layout-header bordered class="h-16 px-4 md:px-6 flex items-center justify-between">
+        <div class="text-base font-medium truncate">{{ pageTitle }}</div>
+        <div class="flex items-center gap-2 md:gap-4">
           <n-button text @click="goFront" class="flex items-center gap-1">
             <template #icon>
               <n-icon><GlobeOutline /></n-icon>
             </template>
-            返回前台
+            <span class="hidden md:inline">返回前台</span>
           </n-button>
           <n-dropdown :options="userMenuOptions" @select="handleUserMenu">
             <div class="flex items-center gap-2 cursor-pointer">
@@ -28,7 +28,7 @@
         </div>
       </n-layout-header>
 
-      <n-layout-content class="p-6">
+      <n-layout-content class="p-4 md:p-6">
         <router-view />
       </n-layout-content>
     </n-layout>
@@ -60,7 +60,7 @@ const router = useRouter()
 const userStore = useUserStore()
 const message = useMessage()
 
-const collapsed = ref(false)
+const collapsed = ref(window.innerWidth < 768)
 
 const renderIcon = (icon) => () => h(NIcon, null, { default: () => h(icon) })
 

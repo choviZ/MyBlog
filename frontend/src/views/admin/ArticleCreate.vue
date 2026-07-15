@@ -2,7 +2,7 @@
   <div>
     <n-card>
       <h2 class="text-xl font-semibold mb-4">发布文章</h2>
-      <n-form ref="formRef" :model="articleContent" :rules="rules" label-placement="left">
+      <n-form ref="formRef" :model="articleContent" :rules="rules" :label-placement="labelPlacement">
         <n-form-item label="标题" path="title">
           <n-input type="text" v-model:value="articleContent.title"></n-input>
         </n-form-item>
@@ -59,7 +59,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 import { MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import { useMessage } from "naive-ui";
@@ -69,6 +69,15 @@ import { uploadFile } from '@/api/file'
 
 const message = useMessage()
 const formRef = ref(null);
+const windowWidth = ref(window.innerWidth)
+const labelPlacement = computed(() => windowWidth.value < 640 ? 'top' : 'left')
+
+function onResize() {
+  windowWidth.value = window.innerWidth
+}
+
+onMounted(() => { window.addEventListener('resize', onResize) })
+onUnmounted(() => { window.removeEventListener('resize', onResize) })
 const categoryOptions = ref([])
 const coverUploading = ref(false)
 // 文章内容

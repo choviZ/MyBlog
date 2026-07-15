@@ -1,16 +1,16 @@
 <template>
   <n-card>
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-3">
       <h2 class="text-xl font-semibold">访客日志</h2>
-      <n-space>
-        <n-input v-model:value="filters.ip" placeholder="IP（精确）" clearable style="width: 180px" />
-        <n-input v-model:value="filters.path" placeholder="路径（模糊）" clearable style="width: 200px" />
-        <n-input-number v-model:value="filters.articleId" placeholder="文章 id" clearable :show-button="false" style="width: 120px" />
-        <n-date-picker v-model:value="dateRange" type="datetimerange" clearable style="width: 380px" />
+      <div class="flex flex-wrap gap-2">
+        <n-input v-model:value="filters.ip" placeholder="IP（精确）" clearable style="width: 100%; max-width: 180px" />
+        <n-input v-model:value="filters.path" placeholder="路径（模糊）" clearable style="width: 100%; max-width: 200px" />
+        <n-input-number v-model:value="filters.articleId" placeholder="文章 id" clearable :show-button="false" style="width: 100%; max-width: 120px" />
+        <n-date-picker v-model:value="dateRange" type="datetimerange" clearable style="width: 100%; max-width: 380px" />
         <n-button type="primary" @click="onSearch">查询</n-button>
         <n-button @click="onReset">重置</n-button>
         <n-button type="error" ghost @click="onClear">清理</n-button>
-      </n-space>
+      </div>
     </div>
 
     <n-data-table
@@ -19,6 +19,7 @@
       :pagination="pagination"
       :loading="loading"
       :bordered="false"
+      scroll-x="800"
       remote
       @update:page="handlePageChange"
       @update:page-size="handlePageSizeChange"
@@ -40,15 +41,18 @@ const columns = [
   {
     title: '时间',
     key: 'createTime',
+    width: 160,
     render(row) {
       if (!row.createTime) return '-'
       return new Date(row.createTime).toLocaleString('zh-CN', { hour12: false })
     },
   },
-  { title: 'IP', key: 'ip' },
+  { title: 'IP', key: 'ip', width: 130 },
   {
     title: '路径',
     key: 'path',
+    width: 140,
+    ellipsis: { tooltip: true },
     render(row) {
       return h('span', { class: 'break-all' }, row.path)
     },
@@ -56,6 +60,7 @@ const columns = [
   {
     title: '文章',
     key: 'articleId',
+    width: 70,
     render(row) {
       if (!row.articleId) return '-'
       return h(
@@ -68,6 +73,8 @@ const columns = [
   {
     title: '来源',
     key: 'referer',
+    width: 160,
+    ellipsis: { tooltip: true },
     render(row) {
       if (!row.referer) return '-'
       return h('span', { class: 'break-all', title: row.referer }, truncate(row.referer, 50))
@@ -76,6 +83,7 @@ const columns = [
   {
     title: '设备',
     key: 'userAgent',
+    width: 130,
     render(row) {
       const info = parseUA(row.userAgent)
       if (!info) return '-'
