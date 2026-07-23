@@ -24,6 +24,7 @@ build/
 !**/src/test/**/build/
 # 生产环境配置（含敏感凭据，不进版本库）
 **/application-prod.properties
+**/.env
 
 # ---- NetBeans ----
 nbproject/private/

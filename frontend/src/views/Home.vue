@@ -104,6 +104,9 @@
         </section>
       </div>
     </div>
+    <div class="footer-legal h-14 w-full border-t-2 bg-white flex justify-center items-center">
+      <a href="https://beian.miit.gov.cn/" class="no-underline text-gray-500">{{ icpRecord }}</a>
+    </div>
   </div>
 </template>
 
@@ -127,6 +130,7 @@ const loading = ref(false)
 const notes = ref([])
 const noteLoading = ref(false)
 const noteRefs = {}
+const icpRecord = import.meta.env.VITE_ICP_RECORD || 'ICP备案中...'
 
 function formatDate(d) {
   if (!d) return '-'
