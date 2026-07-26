@@ -12,6 +12,7 @@ public class ArticleDetailRespDTO {
     private String summary;
     private String content;
     private String coverUrl;
+    private Long categoryId;
     private Integer status;
     private Integer viewCount;
     private Date createTime;

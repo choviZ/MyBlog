@@ -10,6 +10,8 @@ public interface ArticleService {
 
     Long publish(ArticlePublishReqDTO req);
 
+    void update(Long id, ArticlePublishReqDTO req);
+
     ArticleDetailRespDTO detail(Long id);
 
     IPage<ArticleListItemRespDTO> page(ArticlePageReqDTO req);

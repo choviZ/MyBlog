@@ -46,6 +46,7 @@ const routes = [
       { path: 'dashboard', name: 'admin-dashboard', component: () => import('../views/admin/Dashboard.vue') },
       { path: 'articles', name: 'admin-articles', component: () => import('../views/admin/Articles.vue') },
       { path: 'articles/create', name: 'admin-article-create', component: () => import('../views/admin/ArticleCreate.vue') },
+      { path: 'articles/:id/edit', name: 'admin-article-edit', component: () => import('../views/admin/ArticleCreate.vue') },
       { path: 'articles/list', name: 'admin-article-list', component: () => import('../views/admin/ArticleList.vue') },
       { path: 'categories', name: 'admin-categories', component: () => import('../views/admin/CategoryList.vue') },
       { path: 'notes', name: 'admin-notes', component: () => import('../views/admin/NoteList.vue') },

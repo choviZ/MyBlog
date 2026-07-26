@@ -75,6 +75,11 @@ const columns = [
         default: () => [
           h(
             NButton,
+            { text: true, type: 'primary', size: 'small', onClick: () => router.push({ name: 'admin-article-edit', params: { id: row.id } }) },
+            { default: () => '编辑' },
+          ),
+          h(
+            NButton,
             { text: true, type: row.status === 1 ? 'warning' : 'success', size: 'small', onClick: () => handleToggleStatus(row) },
             { default: () => row.status === 1 ? '转为草稿' : '发布' },
           ),

@@ -1,7 +1,7 @@
 <template>
   <div>
     <n-card>
-      <h2 class="text-xl font-semibold mb-4">发布文章</h2>
+      <h2 class="text-xl font-semibold mb-4">{{ isEdit ? '编辑文章' : '发布文章' }}</h2>
       <n-form ref="formRef" :model="articleContent" :rules="rules" :label-placement="labelPlacement">
         <n-form-item label="标题" path="title">
           <n-input type="text" v-model:value="articleContent.title"></n-input>
@@ -51,7 +51,7 @@
           <n-switch v-model:value="articleContent.status" :checked-value="0" :unchecked-value="1" />
         </n-form-item>
         <n-form-item>
-          <n-button type="primary" @click="handlerPublishArticle">发布</n-button>
+          <n-button type="primary" @click="handlerPublishArticle">{{ isEdit ? '保存' : '发布' }}</n-button>
         </n-form-item>
       </n-form>
     </n-card>
@@ -60,17 +60,22 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import { MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import { useMessage } from "naive-ui";
-import { publishArticle } from '@/api/article'
+import { publishArticle, getArticleDetail, updateArticle } from '@/api/article'
 import { getCategoryTree } from '@/api/category'
 import { uploadFile } from '@/api/file'
 
 const message = useMessage()
+const route = useRoute()
 const formRef = ref(null);
 const windowWidth = ref(window.innerWidth)
 const labelPlacement = computed(() => windowWidth.value < 640 ? 'top' : 'left')
+
+const isEdit = computed(() => !!route.params.id)
+const articleId = computed(() => route.params.id ? Number(route.params.id) : null)
 
 function onResize() {
   windowWidth.value = window.innerWidth
@@ -98,6 +103,17 @@ const rules = {
 
 onMounted(async () => {
   categoryOptions.value = await getCategoryTree()
+  if (isEdit.value) {
+    const detail = await getArticleDetail(articleId.value)
+    articleContent.value = {
+      title: detail.title || '',
+      summary: detail.summary || '',
+      content: detail.content || '',
+      coverUrl: detail.coverUrl || '',
+      categoryId: detail.categoryId ?? null,
+      status: detail.status ?? 1,
+    }
+  }
 })
 
 /*
@@ -136,13 +152,18 @@ async function handleContentImageUpload(files, callback) {
 }
 
 /*
-* 发布文章请求
+* 发布/编辑文章请求
 */
 const handlerPublishArticle = async () => {
   await formRef.value?.validate()
-  const res = await publishArticle(articleContent.value)
-  if (res) {
-    message.success('发布成功！')
+  if (isEdit.value) {
+    await updateArticle(articleId.value, articleContent.value)
+    message.success('保存成功！')
+  } else {
+    const res = await publishArticle(articleContent.value)
+    if (res) {
+      message.success('发布成功！')
+    }
   }
 }
 </script>

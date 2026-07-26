@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -34,6 +35,14 @@ public class ArticleController {
     @PostMapping
     public Result<Long> publish(@Valid @RequestBody ArticlePublishReqDTO req) {
         return Results.success(articleService.publish(req));
+    }
+
+    /** 编辑文章 */
+    @SaCheckLogin
+    @PutMapping("/{id}")
+    public Result<Void> update(@PathVariable Long id, @Valid @RequestBody ArticlePublishReqDTO req) {
+        articleService.update(id, req);
+        return Results.success();
     }
 
     /** 文章详情 */

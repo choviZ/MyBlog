@@ -16,6 +16,10 @@ export function deleteArticle(id) {
   return request.delete(`/articles/${id}`)
 }
 
+export function updateArticle(id, data) {
+  return request.put(`/articles/${id}`, data)
+}
+
 export function updateArticleStatus(id, status) {
   return request.patch(`/articles/${id}/status`, null, { params: { status } })
 }

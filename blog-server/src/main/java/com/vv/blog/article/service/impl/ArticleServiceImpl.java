@@ -45,6 +45,19 @@ public class ArticleServiceImpl implements ArticleService {
     }
 
     @Override
+    public void update(Long id, ArticlePublishReqDTO req) {
+        ArticleDO article = articleMapper.selectById(id);
+        if (article == null) {
+            throw new ServiceException(BaseErrorCode.ARTICLE_NOT_FOUND);
+        }
+        BeanUtil.copyProperties(req, article);
+        if (StrUtil.isBlank(article.getSummary())) {
+            article.setSummary(SummaryExtractor.extract(article.getContent()));
+        }
+        articleMapper.updateById(article);
+    }
+
+    @Override
     public ArticleDetailRespDTO detail(Long id) {
         ArticleDO article = articleMapper.selectById(id);
         if (article == null) {
