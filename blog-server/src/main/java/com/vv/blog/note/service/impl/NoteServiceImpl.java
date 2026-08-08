@@ -54,7 +54,10 @@ public class NoteServiceImpl implements NoteService {
         if (note == null) {
             throw new ServiceException(BaseErrorCode.NOTE_NOT_FOUND);
         }
-        return BeanUtil.copyProperties(note, NoteRespDTO.class);
+        NoteRespDTO resp = BeanUtil.copyProperties(note, NoteRespDTO.class);
+        resp.setPrevId(findNeighborId(note, true));
+        resp.setNextId(findNeighborId(note, false));
+        return resp;
     }
 
     @Override
@@ -69,6 +72,33 @@ public class NoteServiceImpl implements NoteService {
 
         IPage<NoteDO> result = noteMapper.selectPage(page, qw);
         return result.convert(note -> BeanUtil.copyProperties(note, NoteRespDTO.class));
+    }
+
+    /**
+     * 查询相邻小记 id，列表按 createTime 降序排列。
+     *
+     * @param note  当前小记
+     * @param newer 为 true 时查列表顺序中靠前（更新）的一条，否则查靠后（更旧）的一条
+     * @return 相邻小记 id，不存在则为 null
+     */
+    private Long findNeighborId(NoteDO note, boolean newer) {
+        LambdaQueryWrapper<NoteDO> qw = new LambdaQueryWrapper<>();
+        if (newer) {
+            qw.and(w -> w.gt(NoteDO::getCreateTime, note.getCreateTime())
+                            .or(o -> o.eq(NoteDO::getCreateTime, note.getCreateTime())
+                                    .gt(NoteDO::getId, note.getId())))
+                    .orderByAsc(NoteDO::getCreateTime)
+                    .orderByAsc(NoteDO::getId);
+        } else {
+            qw.and(w -> w.lt(NoteDO::getCreateTime, note.getCreateTime())
+                            .or(o -> o.eq(NoteDO::getCreateTime, note.getCreateTime())
+                                    .lt(NoteDO::getId, note.getId())))
+                    .orderByDesc(NoteDO::getCreateTime)
+                    .orderByDesc(NoteDO::getId);
+        }
+        qw.last("LIMIT 1");
+        NoteDO neighbor = noteMapper.selectOne(qw);
+        return neighbor == null ? null : neighbor.getId();
     }
 
     @Override

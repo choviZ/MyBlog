@@ -17,4 +17,9 @@ public class NoteRespDTO {
     private Date createTime;
 
     private Date updateTime;
+
+    /** 相邻小记 id：prevId 为列表顺序中更新的一条，nextId 为更旧的一条；没有则为 null */
+    private Long prevId;
+
+    private Long nextId;
 }

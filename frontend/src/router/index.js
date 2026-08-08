@@ -1,10 +1,10 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import {createRouter, createWebHistory} from 'vue-router'
 import DefaultLayout from '../layouts/DefaultLayout.vue'
 import Home from '../views/Home.vue'
 import Article from '../views/Article.vue'
 import ArticleDetail from '../views/ArticleDetail.vue'
 import Notes from '../views/Notes.vue'
-import { recordVisit } from '../api/visitorLog'
+import {recordVisit} from '../api/visitorLog'
 
 /**
  * 获取或创建访客会话指纹，持久化在 localStorage(visitor_sid)。
@@ -26,11 +26,12 @@ const routes = [
     path: '/',
     component: DefaultLayout,
     children: [
-      { path: '', name: 'home', component: Home },
-      { path: 'article', name: 'article', component: Article },
-      { path: 'article/:id', name: 'article-detail', component: ArticleDetail },
-      { path: 'notes', name: 'notes', component: Notes },
-      { path: 'search', name: 'search', component: () => import('../views/Search.vue') },
+      {path: '', name: 'home', component: Home},
+      {path: 'article', name: 'article', component: Article},
+      {path: 'article/:id', name: 'article-detail', component: ArticleDetail},
+      {path: 'notes', name: 'notes', component: Notes},
+      {path: 'notes/:id', name: 'note-detail', component: () => import('../views/NoteDetail.vue')},
+      {path: 'search', name: 'search', component: () => import('../views/Search.vue')},
     ],
   },
   {
@@ -41,20 +42,28 @@ const routes = [
   {
     path: '/admin',
     component: () => import('../layouts/AdminLayout.vue'),
-    redirect: { name: 'admin-dashboard' },
+    redirect: {name: 'admin-dashboard'},
     children: [
-      { path: 'dashboard', name: 'admin-dashboard', component: () => import('../views/admin/Dashboard.vue') },
-      { path: 'articles', name: 'admin-articles', component: () => import('../views/admin/Articles.vue') },
-      { path: 'articles/create', name: 'admin-article-create', component: () => import('../views/admin/ArticleCreate.vue') },
-      { path: 'articles/:id/edit', name: 'admin-article-edit', component: () => import('../views/admin/ArticleCreate.vue') },
-      { path: 'articles/list', name: 'admin-article-list', component: () => import('../views/admin/ArticleList.vue') },
-      { path: 'categories', name: 'admin-categories', component: () => import('../views/admin/CategoryList.vue') },
-      { path: 'notes', name: 'admin-notes', component: () => import('../views/admin/NoteList.vue') },
-      { path: 'comments', name: 'admin-comments', component: () => import('../views/admin/CommentList.vue') },
-      { path: 'images', name: 'admin-images', component: () => import('../views/admin/ImageList.vue') },
-      { path: 'visitor-logs', name: 'admin-visitor-logs', component: () => import('../views/admin/VisitorLog.vue') },
-      { path: 'danmaku', name: 'admin-danmaku', component: () => import('../views/admin/DanmakuList.vue') },
-      { path: 'site-config', name: 'admin-site-config', component: () => import('../views/admin/SiteConfig.vue') },
+      {path: 'dashboard', name: 'admin-dashboard', component: () => import('../views/admin/Dashboard.vue')},
+      {path: 'articles', name: 'admin-articles', component: () => import('../views/admin/Articles.vue')},
+      {
+        path: 'articles/create',
+        name: 'admin-article-create',
+        component: () => import('../views/admin/ArticleCreate.vue')
+      },
+      {
+        path: 'articles/:id/edit',
+        name: 'admin-article-edit',
+        component: () => import('../views/admin/ArticleCreate.vue')
+      },
+      {path: 'articles/list', name: 'admin-article-list', component: () => import('../views/admin/ArticleList.vue')},
+      {path: 'categories', name: 'admin-categories', component: () => import('../views/admin/CategoryList.vue')},
+      {path: 'notes', name: 'admin-notes', component: () => import('../views/admin/NoteList.vue')},
+      {path: 'comments', name: 'admin-comments', component: () => import('../views/admin/CommentList.vue')},
+      {path: 'images', name: 'admin-images', component: () => import('../views/admin/ImageList.vue')},
+      {path: 'visitor-logs', name: 'admin-visitor-logs', component: () => import('../views/admin/VisitorLog.vue')},
+      {path: 'danmaku', name: 'admin-danmaku', component: () => import('../views/admin/DanmakuList.vue')},
+      {path: 'site-config', name: 'admin-site-config', component: () => import('../views/admin/SiteConfig.vue')},
     ],
   },
   {
@@ -72,7 +81,7 @@ const router = createRouter({
 router.beforeEach((to) => {
   if (to.path.startsWith('/admin') && to.name !== 'login') {
     const token = localStorage.getItem('token')
-    if (!token) return { name: 'login' }
+    if (!token) return {name: 'login'}
   }
   return true
 })

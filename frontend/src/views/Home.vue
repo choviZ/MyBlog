@@ -95,10 +95,14 @@
               暂无小记
             </div>
 
-            <div class="rounded-2xl overflow-hidden note-list">
-              <div v-for="note in notes" :key="note.id" class="note-item px-6 py-4">
-                <NoteContent :note="note" :ref="el => { if (el) noteRefs[note.id] = el }" />
-              </div>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] items-start gap-5">
+              <NoteCard
+                v-for="note in notes"
+                :key="note.id"
+                :note="note"
+                @click="goNoteDetail(note.id)"
+                :ref="el => { if (el) noteRefs[note.id] = el }"
+              />
             </div>
           </n-spin>
         </section>
@@ -118,8 +122,8 @@ import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
 import { getSiteConfig } from '@/api/siteConfig'
 import DanmakuPlayer from '@/components/DanmakuPlayer.vue'
-import NoteContent from '@/components/NoteContent.vue'
 import { useSeo } from '@/composables/useSeo'
+import NoteCard from '../components/NoteCard.vue'
 
 useSeo()
 
@@ -149,6 +153,10 @@ function goNotes() {
   router.push({ name: 'notes' })
 }
 
+function goNoteDetail(id) {
+  router.push({ name: 'note-detail', params: { id } })
+}
+
 async function fetchLatest() {
   loading.value = true
   try {
@@ -169,10 +177,7 @@ async function fetchLatestNotes() {
     const res = await pageNotes({ current: 1, size: 5 })
     notes.value = res.records.map(n => ({
       ...n,
-      _expanded: false,
       _hasOverflow: false,
-      _fullHeight: 0,
-      _revealing: false,
     }))
     await nextTick()
     Object.values(noteRefs).forEach(c => c.checkOverflow())
@@ -220,26 +225,6 @@ onMounted(() => {
 
 .article-list .article-item+.article-item {
   border-top: 1px solid #e5e7eb;
-}
-
-.note-list {
-  background: #fcfdff;
-  border: 1px solid #eef2f7;
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, .03),
-    0 8px 24px rgba(15, 23, 42, .04);
-  transition:
-    box-shadow .28s cubic-bezier(.22, 1, .36, 1),
-    border-color .28s cubic-bezier(.22, 1, .36, 1);
-}
-
-.note-list:hover {
-  box-shadow: 0 12px 32px rgba(15, 23, 42, .07);
-  border-color: #dbeafe;
-}
-
-.note-list .note-item+.note-item {
-  border-top: 1px solid #eef2f7;
 }
 
 
