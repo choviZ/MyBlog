@@ -48,7 +48,7 @@
                 @click="goDetail(article.id)">
                 <div class="flex-1 min-w-0 flex flex-col">
                   <h3
-                    class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors">
+                    class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-primary-600 transition-colors">
                     {{ article.title }}
                   </h3>
                   <p v-if="article.summary" class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2">

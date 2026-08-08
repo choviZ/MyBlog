@@ -81,7 +81,7 @@ defineExpose({ checkOverflow })
 
 .note-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(124, 77, 255, .12);
+  box-shadow: 0 12px 32px rgba(13, 148, 136, .12);
 }
 
 /* ===== 内容区 ===== */
@@ -146,7 +146,7 @@ defineExpose({ checkOverflow })
   padding: 1px 5px;
   font-size: 13px;
   font-family: Consolas, Menlo, monospace;
-  color: #7c4dff;
+  color: #0d9488;
 }
 .note-md :deep(.md-editor-preview pre) {
   background: #f8f8fc;
@@ -169,7 +169,7 @@ defineExpose({ checkOverflow })
 }
 .note-md :deep(.md-editor-preview li) { margin-bottom: 3px; }
 .note-md :deep(.md-editor-preview blockquote) {
-  border-left: 3px solid #c7b3ff;
+  border-left: 3px solid #5eead4;
   padding-left: 12px;
   color: #6b6b76;
   margin-bottom: 8px;

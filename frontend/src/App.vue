@@ -5,11 +5,12 @@ import {
   NDialogProvider,
   NNotificationProvider,
 } from 'naive-ui'
+import { naiveThemeOverrides } from './theme'
 </script>
 
 <template>
   <!-- NaiveUI 全局配置（主题、语言、字体等）的根容器 -->
-  <n-config-provider>
+  <n-config-provider :theme-overrides="naiveThemeOverrides">
     <!-- 提供 useMessage()，让任意子组件能弹出顶部消息提示 -->
     <n-message-provider>
       <!-- 提供 useDialog()，让任意子组件能弹出确认/警告对话框 -->

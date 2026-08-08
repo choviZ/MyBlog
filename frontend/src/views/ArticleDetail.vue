@@ -126,7 +126,7 @@ onMounted(async () => {
 }
 
 .article-md .md-editor-preview blockquote {
-  border-left: 4px solid #42b983;
+  border-left: 4px solid #0d9488;
 }
 
 /* 点击大纲跳转时，标题不被顶部吸顶元素遮挡 */

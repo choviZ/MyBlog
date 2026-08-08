@@ -54,7 +54,7 @@
             >
               <div class="flex-1 min-w-0 flex flex-col">
                 <h3
-                  class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors"
+                  class="text-lg font-semibold text-slate-900 mb-2 line-clamp-1 group-hover:text-primary-600 transition-colors"
                   v-html="highlight(article.title, q)"
                 />
                 <p

@@ -48,7 +48,7 @@
               <div
                 class="px-5 py-2.5 rounded-[20px] border border-slate-200 text-slate-500 text-sm transition-all"
                 :class="note.prevId
-                  ? 'cursor-pointer hover:border-blue-300 hover:text-blue-600'
+                  ? 'cursor-pointer hover:border-primary-300 hover:text-primary-600'
                   : 'opacity-40 cursor-not-allowed'"
                 @click="goNote(note.prevId)"
               >
@@ -57,7 +57,7 @@
               <div
                 class="px-5 py-2.5 rounded-[20px] border border-slate-200 text-slate-500 text-sm transition-all"
                 :class="note.nextId
-                  ? 'cursor-pointer hover:border-blue-300 hover:text-blue-600'
+                  ? 'cursor-pointer hover:border-primary-300 hover:text-primary-600'
                   : 'opacity-40 cursor-not-allowed'"
                 @click="goNote(note.nextId)"
               >
@@ -153,7 +153,7 @@ watch(() => route.params.id, loadNote, { immediate: true })
 }
 
 .note-detail-md .md-editor-preview blockquote {
-  border-left: 3px solid #93c5fd;
+  border-left: 3px solid #5eead4;
   padding-left: 16px;
   color: #64748b;
 }
