@@ -2,7 +2,7 @@
   <div class="relative min-h-screen">
     <div class="max-w-4xl mx-auto px-6 pt-12 pb-16">
       <div class="mb-10">
-        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">小计</h1>
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">小记</h1>
         <p class="mt-2 text-slate-500">三言两语，随手记下的碎片</p>
       </div>
 
@@ -11,7 +11,7 @@
           v-if="notes.length === 0 && !loading"
           class="text-center text-slate-400 py-24"
         >
-          暂无小计
+          暂无小记
         </div>
 
         <div class="relative pl-8 note-timeline">
@@ -65,7 +65,7 @@ import { pageNotes } from '@/api/note'
 import { useSeo } from '@/composables/useSeo'
 import NoteContent from '@/components/NoteContent.vue'
 
-useSeo({ title: '小计', description: '三言两语，随手记下的碎片' })
+useSeo({ title: '小记', description: '三言两语，随手记下的碎片' })
 
 const notes = ref([])
 const loading = ref(false)

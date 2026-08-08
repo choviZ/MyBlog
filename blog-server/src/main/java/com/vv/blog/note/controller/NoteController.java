@@ -27,14 +27,14 @@ public class NoteController {
 
     private final NoteService noteService;
 
-    /** 发布小计 */
+    /** 发布小记 */
     @SaCheckLogin
     @PostMapping
     public Result<Long> publish(@Valid @RequestBody NotePublishReqDTO req) {
         return Results.success(noteService.publish(req));
     }
 
-    /** 编辑小计 */
+    /** 编辑小记 */
     @SaCheckLogin
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @Valid @RequestBody NotePublishReqDTO req) {
@@ -42,19 +42,19 @@ public class NoteController {
         return Results.success();
     }
 
-    /** 小计详情 */
+    /** 小记详情 */
     @GetMapping("/{id}")
     public Result<NoteRespDTO> detail(@PathVariable Long id) {
         return Results.success(noteService.detail(id));
     }
 
-    /** 小计分页列表 */
+    /** 小记分页列表 */
     @GetMapping
     public Result<IPage<NoteRespDTO>> page(@ModelAttribute NotePageReqDTO req) {
         return Results.success(noteService.page(req));
     }
 
-    /** 删除小计 */
+    /** 删除小记 */
     @SaCheckLogin
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {

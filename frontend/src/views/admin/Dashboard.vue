@@ -44,7 +44,7 @@ const cards = computed(() => [
   },
   {
     key: 'note',
-    label: '小计总数',
+    label: '小记总数',
     value: summary.value.noteCount,
     icon: () => h(PencilOutline),
     iconWrap: 'bg-amber-50',

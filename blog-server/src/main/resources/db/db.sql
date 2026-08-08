@@ -46,7 +46,7 @@ CREATE TABLE article (
   KEY idx_status_create (status, create_time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='博客文章';
 
--- 小计(独立表)
+-- 小记(独立表)
 CREATE TABLE note (
   id          BIGINT       NOT NULL AUTO_INCREMENT,
   content     TEXT         NOT NULL                   COMMENT '正文 Markdown',
@@ -56,7 +56,7 @@ CREATE TABLE note (
   del_flag    TINYINT      NOT NULL DEFAULT 0         COMMENT '0未删 1已删',
   PRIMARY KEY (id),
   KEY idx_create (create_time)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小计';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小记';
 
 -- 评论(引用 article / user)
 CREATE TABLE comment (

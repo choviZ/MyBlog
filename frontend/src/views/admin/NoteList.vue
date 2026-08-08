@@ -2,7 +2,7 @@
   <div>
     <n-card>
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-semibold">小计管理</h2>
+        <h2 class="text-xl font-semibold">小记管理</h2>
         <n-button type="primary" @click="openCreate">写一条</n-button>
       </div>
 
@@ -22,7 +22,7 @@
     <n-modal
       v-model:show="modalVisible"
       preset="card"
-      :title="editingNote ? '编辑小计' : '写一条小计'"
+      :title="editingNote ? '编辑小记' : '写一条小记'"
       style="max-width: 640px; width: calc(100vw - 32px)"
     >
       <NoteEditor
@@ -152,7 +152,7 @@ function handleEditorSuccess() {
 function handleDelete(row) {
   dialog.error({
     title: '确认删除',
-    content: '确定要删除这条小计吗？此操作不可恢复。',
+    content: '确定要删除这条小记吗？此操作不可恢复。',
     positiveText: '删除',
     negativeText: '取消',
     onPositiveClick: async () => {

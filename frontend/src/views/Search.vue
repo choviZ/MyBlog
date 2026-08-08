@@ -12,7 +12,7 @@
             :value="keyword"
             @input="onInput($event.target.value)"
             type="text"
-            placeholder="输入关键词搜索文章和小计..."
+            placeholder="输入关键词搜索文章和小记..."
             class="flex-1 bg-transparent border-0 outline-none focus:outline-none text-base text-slate-700 placeholder-slate-400 min-w-0"
           />
           <button
@@ -94,17 +94,17 @@
           </div>
         </section>
 
-        <!-- 小计 section -->
+        <!-- 小记 section -->
         <section>
           <h2 class="text-lg font-semibold text-slate-900 mb-4">
-            小计
+            小记
             <span class="text-slate-400 text-sm font-normal">({{ noteTotal }})</span>
           </h2>
           <div
             v-if="notes.length === 0 && !loading"
             class="text-center text-slate-400 py-12"
           >
-            没有匹配的小计
+            没有匹配的小记
           </div>
           <div
             v-if="notes.length > 0"
@@ -144,7 +144,7 @@ import { pageArticles } from '@/api/article'
 import { pageNotes } from '@/api/note'
 import { useSeo } from '@/composables/useSeo'
 
-useSeo({ title: '搜索', description: '搜索文章和小计' })
+useSeo({ title: '搜索', description: '搜索文章和小记' })
 
 const route = useRoute()
 const router = useRouter()
@@ -195,7 +195,7 @@ watch(q, () => {
 }, { immediate: true })
 
 /**
- * 路由 query 变化时并行拉取文章和小计搜索结果。
+ * 路由 query 变化时并行拉取文章和小记搜索结果。
  * 文章固定传 status=1,草稿不进搜索结果;
  * 新关键词重置分页到第 1 页。
  */
@@ -225,7 +225,7 @@ async function fetchBoth() {
   }
 }
 
-/** 文章分页翻页:仅刷新文章列表,不影响小计。 */
+/** 文章分页翻页:仅刷新文章列表,不影响小记。 */
 async function fetchArticles() {
   const query = q.value
   if (!query) return
@@ -236,7 +236,7 @@ async function fetchArticles() {
   } catch (e) { /* 静默 */ }
 }
 
-/** 小计分页翻页:仅刷新小计列表,不影响文章。 */
+/** 小记分页翻页:仅刷新小记列表,不影响文章。 */
 async function fetchNotes() {
   const query = q.value
   if (!query) return

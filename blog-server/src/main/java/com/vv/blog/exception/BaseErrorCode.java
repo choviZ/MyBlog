@@ -32,9 +32,9 @@ public enum BaseErrorCode implements IErrorCode {
     FILE_REFERENCED("F000006", "文件被引用，无法删除"),
     FILE_DOWNLOAD_FAILED("F000007", "文件下载失败"),
 
-    // ========== 小计模块 ==========
-    NOTE_NOT_FOUND("G000001", "小计不存在"),
-    NOTE_TOO_MANY_IMAGES("G000002", "小计图片数量不能超过 9 张"),
+    // ========== 小记模块 ==========
+    NOTE_NOT_FOUND("G000001", "小记不存在"),
+    NOTE_TOO_MANY_IMAGES("G000002", "小记图片数量不能超过 9 张"),
 
     // ========== 评论模块 ==========
     COMMENT_NOT_FOUND("H000001", "评论不存在"),

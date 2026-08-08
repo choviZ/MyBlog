@@ -82,7 +82,7 @@ const menuOptions = [
     ]
   },
   { label: '分类管理', key: 'admin-categories', icon: renderIcon(FolderOutline) },
-  { label: '小计管理', key: 'admin-notes', icon: renderIcon(PencilOutline) },
+  { label: '小记管理', key: 'admin-notes', icon: renderIcon(PencilOutline) },
   { label: '评论管理', key: 'admin-comments', icon: renderIcon(ChatbubblesOutline) },
   { label: '图片管理', key: 'admin-images', icon: renderIcon(ImageOutline) },
   { label: '访客日志', key: 'admin-visitor-logs', icon: renderIcon(AnalyticsOutline) },
